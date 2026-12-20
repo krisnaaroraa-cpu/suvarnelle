@@ -79,7 +79,7 @@ p.lede{font-family:var(--text);font-size:clamp(16px,1.5vw,21px);line-height:1.62
 #hero .eyebrow{display:none}
 #hero h1{font-size:clamp(46px,9.2vw,118px);line-height:.94}
 #hero h1 .l1{white-space:nowrap}
-#hero h1 em{white-space:nowrap;display:inline-block}
+#hero h1 em{white-space:nowrap;display:inline-block;color:#f3ece0}
 
 /* collection + catalogue */
 #collAct h2{font-size:clamp(21px,2.5vw,34px)}
@@ -186,7 +186,7 @@ footer .note{grid-column:1/-1;margin-top:18px;font-size:11px;line-height:1.7;col
   #close{padding-top:80px}
   #hero{align-items:flex-end;padding-top:clamp(64px,9vh,104px);padding-bottom:clamp(24px,5vh,52px)}
   #hero .cue{display:none}
-  #hero .inner{width:auto;max-width:100%}
+  #hero .inner{width:auto;max-width:100%;transform:translateY(-10vh)}
   #viewerAct,#asmAct,#gridAct,#collAct{align-items:flex-end;padding-bottom:clamp(24px,5vh,56px)}
   #collAct .inner{width:100%}
 }
@@ -376,6 +376,52 @@ body{ -webkit-tap-highlight-color:transparent; }
 .drawer .df .btn{ width:100%; justify-content:center; margin-top:16px }
 .scrim{ position:fixed; inset:0; z-index:79; background:rgba(6,5,4,.6); opacity:0; visibility:hidden; transition:opacity .5s,visibility .5s }
 .scrim.open{ opacity:1; visibility:visible }
+
+
+/* ---------- collection viewer ---------- */
+#collAct .inner{max-width:min(94vw,1180px);width:100%}
+.coll{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(250px,.88fr);gap:clamp(20px,4vw,64px);align-items:center;width:100%}
+.coll-stage{position:relative;width:100%;aspect-ratio:1/1;max-height:66vh;display:flex;align-items:center;justify-content:center}
+.coll-frame{position:relative;width:100%;height:100%;overflow:hidden}
+.coll-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transform:scale(1.035);
+  transition:opacity .62s cubic-bezier(.22,.7,.2,1),transform .9s cubic-bezier(.22,.7,.2,1);will-change:opacity,transform}
+.coll-img.on{opacity:1;transform:scale(1)}
+.coll-img.out{opacity:0;transform:scale(.975)}
+.coll-rail{position:absolute;left:0;right:0;bottom:-2px;display:flex;gap:10px;justify-content:center}
+.coll-rail button{background:none;border:0;padding:6px 2px;cursor:pointer;color:rgba(240,231,214,.34);position:relative}
+.coll-rail button i{font-style:normal;font-size:10px;letter-spacing:.16em}
+.coll-rail button::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;background:rgba(240,231,214,.18);transform:scaleX(.55);transition:transform .4s,background .4s}
+.coll-rail button.on{color:#f0e7d6}
+.coll-rail button.on::after{transform:scaleX(1);background:#c9a259}
+.coll-arrow{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;cursor:pointer;
+  background:rgba(10,8,7,.42);border:1px solid rgba(240,231,214,.16);color:#f0e7d6;font-size:15px;line-height:1;
+  transition:background .3s,border-color .3s,opacity .3s}
+.coll-arrow:hover{background:rgba(201,162,89,.18);border-color:rgba(201,162,89,.6)}
+.coll-arrow.prev{left:-6px}.coll-arrow.next{right:-6px}
+.coll-side .eyebrow{margin-bottom:14px}
+.coll-count{display:flex;align-items:baseline;gap:4px;color:#c9a259;font-size:12px;letter-spacing:.18em;margin-bottom:10px}
+.coll-count span{font-size:22px;letter-spacing:.02em}
+.coll-count i{font-style:normal;opacity:.55;font-size:11px}
+.coll-side h2{font-size:clamp(26px,3.1vw,44px);line-height:1.04;margin:0 0 10px}
+.coll-meta{margin:0 0 16px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:rgba(240,231,214,.52)}
+.coll-price{font-size:clamp(17px,1.5vw,21px);letter-spacing:.02em;margin:0 0 16px;color:#f0e7d6}
+.coll-desc{font-size:14.5px;line-height:1.62;color:rgba(240,231,214,.72);margin:0 0 24px;max-width:34ch}
+.coll-cta{background:none;border:1px solid rgba(240,231,214,.32);color:#f0e7d6;padding:13px 22px;font-size:11px;letter-spacing:.2em;
+  text-transform:uppercase;cursor:pointer;transition:background .3s,border-color .3s,color .3s}
+.coll-cta:hover{background:#c9a259;border-color:#c9a259;color:#14100c}
+.coll-side.swap h2,.coll-side.swap .coll-price,.coll-side.swap .coll-desc,.coll-side.swap .coll-meta{animation:collSwap .5s cubic-bezier(.22,.7,.2,1) both}
+@keyframes collSwap{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+@media (max-width:860px){
+  .coll{grid-template-columns:1fr;gap:8px}
+  .coll-stage{aspect-ratio:1/1;max-height:none;order:1}
+  .coll-side{order:2;padding:0 2px}
+  .coll-side .eyebrow{display:none}
+  .coll-count{margin-bottom:6px}
+  .coll-desc{max-width:none;margin-bottom:16px}
+  .coll-arrow{width:40px;height:40px;top:44%}
+  .coll-arrow.prev{left:-2px}.coll-arrow.next{right:-2px}
+  .coll-rail{position:static;margin-top:6px}
+}
 
 /* ---------- configurator ---------- */
 #cfg{ position:fixed; inset:0; z-index:73; pointer-events:none; opacity:0; visibility:hidden; transition:opacity .6s,visibility .6s }
@@ -648,9 +694,9 @@ body.cfgOpen #chrome .num{ opacity:0; transition:opacity .3s }
     <div class="inner">
       <p class="eyebrow">Chapter I &mdash; The Light</p>
       <h1 id="heroH1"><span class="l1">Light,</span><br><em><span>held</span> <span>still.</span></em></h1>
-      <p class="lede">Eighteen-karat gold and old-cut stones, set by hand in Jaipur. Nothing here is made in a hurry.</p>
+      <p class="lede">Eighteen-karat gold and an emerald cabochon, set by hand in Jaipur. Nothing here is made in a hurry.</p>
       <div class="spec">
-        <div>The colour<b>Old-cut diamonds, 18k gold</b></div>
+        <div>The colour<b>Emerald, 18k gold</b></div>
         <div>Setting<b>Hand-set, one bench</b></div>
       </div>
     </div>
@@ -667,14 +713,31 @@ body.cfgOpen #chrome .num{ opacity:0; transition:opacity .3s }
   </section>
 
   <section class="act bottom" id="collAct" data-start="0.158" data-end="0.252">
-    <div class="inner" style="max-width:min(92vw,900px);width:100%">
-      <p class="eyebrow">III &mdash; The Collection</p>
-      <h2>Three pieces.<br>One <em>bench</em>.</h2>
-      <div class="stillRow"><img class="still" loading="lazy" decoding="async" width="1000" height="1000" data-still="aureole1" alt="The Aureole Band"><img class="still" loading="lazy" decoding="async" width="1000" height="1000" data-still="nocturne1" alt="The Nocturne Pendant"><img class="still" loading="lazy" decoding="async" width="1000" height="1000" data-still="ashira1" alt="The Ashira Hoop"></div>
-      <div class="lineup" id="lineup">
-        <div class="piece on" data-piece="0"><i>01</i><h3>The Aureole Band</h3><p>Old-cut diamond, 18k gold, set by hand</p><b>From &#8377;4,80,000</b></div>
-        <div class="piece" data-piece="1"><i>02</i><h3>Nocturne Pendant</h3><p>Pear old-cut on an 18k chain</p><b>From &#8377;6,20,000</b></div>
-        <div class="piece" data-piece="2"><i>03</i><h3>Ashira Hoop</h3><p>Pav&eacute; hoop, 18k gold, sold singly</p><b>From &#8377;2,40,000</b></div>
+    <div class="coll" id="coll">
+      <div class="coll-stage" id="collStage">
+        <div class="coll-frame" id="collFrame">
+          <img class="coll-img on" data-card="1" decoding="async" width="760" height="760" alt="The Aureole Band">
+          <img class="coll-img" data-card="2" decoding="async" width="760" height="760" alt="Meridian Solitaire">
+          <img class="coll-img" data-card="3" decoding="async" width="760" height="760" alt="Nocturne Pendant">
+          <img class="coll-img" data-card="4" decoding="async" width="760" height="760" alt="Nocturne Rose Drop">
+          <img class="coll-img" data-card="5" decoding="async" width="760" height="760" alt="Ashira Hoop">
+          <img class="coll-img" data-card="6" decoding="async" width="760" height="760" alt="Ashira Drop">
+        </div>
+        <div class="coll-rail" id="collRail" role="tablist" aria-label="Pieces">
+          <button class="on" data-i="0"><i>01</i></button><button data-i="1"><i>02</i></button><button data-i="2"><i>03</i></button>
+          <button data-i="3"><i>04</i></button><button data-i="4"><i>05</i></button><button data-i="5"><i>06</i></button>
+        </div>
+        <button class="coll-arrow prev" id="collPrev" aria-label="Previous piece">&#8592;</button>
+        <button class="coll-arrow next" id="collNext" aria-label="Next piece">&#8594;</button>
+      </div>
+      <div class="coll-side">
+        <p class="eyebrow">III &mdash; The Collection</p>
+        <div class="coll-count"><span id="collIdx">01</span><i>&#8202;/&#8202;06</i></div>
+        <h2 id="collName">The Aureole Band</h2>
+        <p class="coll-meta" id="collMeta">Rings &middot; 18k gold</p>
+        <p class="coll-price" id="collPrice">&#8377;4,80,000</p>
+        <p class="coll-desc" id="collDesc">Cut from one gold band and set the whole way round with old-cut stones, so the light never finds a blank side.</p>
+        <button class="coll-cta" id="collCta">See this piece</button>
       </div>
     </div>
   </section>

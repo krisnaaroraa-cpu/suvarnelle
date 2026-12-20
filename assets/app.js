@@ -67,7 +67,7 @@ renderer.setPixelRatio(DPR);
   var dc = doc.createElement('canvas'); dc.width = 1024; dc.height = 512;
   var dgc = dc.getContext('2d');
   dgc.fillStyle = '#08080a'; dgc.fillRect(0, 0, 1024, 512);
-  dgc.filter = 'blur(5px)';
+  dgc.filter = 'blur(2px)';
   for (var di = 0; di < 130; di++) {
     var dv = 70 + Math.floor(Math.random() * 185);
     dgc.fillStyle = 'rgba(' + dv + ',' + dv + ',' + Math.min(255, dv + 12) + ',' + (0.18 + Math.random() * 0.62).toFixed(2) + ')';
@@ -87,9 +87,9 @@ renderer.setPixelRatio(DPR);
   var ringWrap = new T.Group(), ring = new T.Group();
   ringWrap.add(ring); scene.add(ringWrap);
 
-  var goldMat = new T.MeshPhysicalMaterial({ color: 0xdfa85c, metalness: 1, roughness: 0.115, envMapIntensity: 0.98, clearcoat: 0.0, clearcoatRoughness: 0.0 });
+  var goldMat = new T.MeshPhysicalMaterial({ color: 0xdfa85c, metalness: 1, roughness: 0.142, envMapIntensity: 0.98, clearcoat: 0.0, clearcoatRoughness: 0.0 });
   var bandGrp = new T.Group(); ring.add(bandGrp);
-  bandGrp.add(new T.Mesh(new T.TorusGeometry(R, tube, 30, 176), goldMat));
+  bandGrp.add(new T.Mesh(new T.TorusGeometry(R, tube, small ? 36 : 52, small ? 200 : 340), goldMat));
 
   var paveGeo = new T.IcosahedronGeometry(0.026, 0);
   var paveMat = new T.MeshPhysicalMaterial({ color: 0xc2beb2, metalness: 0.2, roughness: 0.22, envMapIntensity: 0.42, clearcoat: 0.35 });
@@ -141,8 +141,8 @@ renderer.setPixelRatio(DPR);
     return g;
   }
   var stoneMat2 = new T.MeshPhysicalMaterial({ color: 0xffffff, metalness: 1.0, roughness: 0.028, envMap: stoneEnv,
-    ior: 2.42, envMapIntensity: 2.3, emissive: 0x3a1e0c, emissiveIntensity: 0.40, clearcoat: 1, clearcoatRoughness: 0.0, flatShading: true,
-    transparent: false, side: T.DoubleSide, iridescence: 0.34, iridescenceIOR: 1.9, iridescenceThicknessRange: [140, 520] });
+    ior: 2.42, envMapIntensity: 2.6, emissive: 0x3a1e0c, emissiveIntensity: 0.38, clearcoat: 1, clearcoatRoughness: 0.0, flatShading: true,
+    transparent: false, side: T.DoubleSide, iridescence: 0.42, iridescenceIOR: 1.9, iridescenceThicknessRange: [140, 540] });
   function oeCut(Rr, tableR, crownH, pavH) {
     var N = 16, v = [];
     function pt(r, y, i, off) { var a = (i + (off || 0)) / N * Math.PI * 2; return [Math.cos(a) * r, y, Math.sin(a) * r]; }
@@ -170,8 +170,67 @@ renderer.setPixelRatio(DPR);
     g.computeVertexNormals();
     return g;
   }
-  var stone = new T.Mesh(oeCut(0.196, 0.108, 0.057, 0.150), stoneMat2);
-  stone.position.set(0, R + 0.145, 0);
+  var stoneGeo = oeCut(0.196, 0.108, 0.057, 0.150);
+  function facetTint(geo) {
+    if (!geo || geo.getAttribute('color')) return geo;
+    var pos = geo.getAttribute('position'), cnt = pos.count, col = new Float32Array(cnt * 3);
+    var ymin = 1e9, ymax = -1e9;
+    for (var q = 0; q < cnt; q++) { var yy = pos.getY(q); if (yy < ymin) ymin = yy; if (yy > ymax) ymax = yy; }
+    var span = (ymax - ymin) || 1;
+    function hsh(i) { var x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+    for (var t = 0; t < cnt / 3; t++) {
+      var cy = (pos.getY(t * 3) + pos.getY(t * 3 + 1) + pos.getY(t * 3 + 2)) / 3;
+      var u = (cy - ymin) / span;
+      var r1 = hsh(t * 3.1 + 1), r2 = hsh(t * 7.7 + 5), base;
+      if (u > 0.86) base = 0.93 + 0.07 * r1;
+      else if (u > 0.56) base = 0.54 + 0.34 * r1;
+      else if (u > 0.30) base = 0.36 + 0.28 * r1;
+      else if (u > 0.10) base = 0.24 + 0.34 * r2;
+      else base = 0.10 + 0.18 * r2;
+      if (r1 > 0.93) base = Math.min(1, base + 0.28);
+      var warm = r2 > 0.5;
+      var cr = base * (warm ? 1.0 : 0.87), cg = base * 0.95, cb = base * (warm ? 0.79 : 1.0);
+      for (var k2 = 0; k2 < 3; k2++) { var i2 = (t * 3 + k2) * 3; col[i2] = cr; col[i2 + 1] = cg; col[i2 + 2] = cb; }
+    }
+    geo.setAttribute('color', new T.Float32BufferAttribute(col, 3));
+    return geo;
+  }
+  facetTint(stoneGeo);
+  var CABR = 1, cabCap = 0.6, cabTheta = Math.acos(1 - cabCap / CABR), cabG = Math.sin(cabTheta);
+  var cabGeo = new T.SphereGeometry(CABR, 64, 40, 0, Math.PI * 2, 0, cabTheta);
+  cabGeo.scale(1 / cabG, 1 / cabG, 1 / cabG);
+  cabGeo.translate(0, -cabCap / cabG, 0);
+  cabGeo.scale(0.166, 0.166, 0.166);
+  (function () {
+    var pos = cabGeo.getAttribute('position'), cnt = pos.count, col = new Float32Array(cnt * 3);
+    var C0 = new T.Color(0x08301f), C1 = new T.Color(0x051e14), C2 = new T.Color(0x02100a);
+    for (var i = 0; i < cnt; i++) {
+      var cx = pos.getX(i), cz = pos.getZ(i);
+      var rr2 = Math.min(1, Math.sqrt(cx * cx + cz * cz));
+      var cc = rr2 < 0.55 ? C0.clone().lerp(C1, rr2 / 0.55)
+        : C1.clone().lerp(C2, Math.pow((rr2 - 0.55) / 0.45, 0.8));
+      col[i * 3] = cc.r * 0.30; col[i * 3 + 1] = cc.g * 0.34; col[i * 3 + 2] = cc.b * 0.30;
+    }
+    cabGeo.setAttribute('color', new T.Float32BufferAttribute(col, 3));
+  })();
+  var cabMat = new T.MeshPhysicalMaterial({ color: 0xffffff, vertexColors: true, metalness: 0,
+    roughness: 0.16, clearcoat: 0.12, clearcoatRoughness: 0.06, envMap: stoneEnv, envMapIntensity: 0.22,
+    emissive: new T.Color(0x03120c), emissiveIntensity: 0.05, side: T.DoubleSide });
+  var cabBezelMat = new T.MeshPhysicalMaterial({ color: 0xdfa85c, metalness: 1, roughness: 0.142,
+    envMap: stoneEnv, envMapIntensity: 1.0, clearcoat: 0.0, side: T.DoubleSide });
+  var stone = new T.Mesh(cabGeo, cabMat);
+  (function () {
+    var prof = [[1.004, -0.095], [1.042, -0.070], [1.048, -0.020], [1.048, 0.028], [1.030, 0.062], [1.004, 0.072]];
+    var pts = [];
+    for (var i = 0; i < prof.length; i++) pts.push(new T.Vector2(prof[i][0], prof[i][1]));
+    stone.add(new T.Mesh(new T.LatheGeometry(pts, 80), cabBezelMat));
+    var ln = new T.Mesh(new T.TorusGeometry(1.006, 0.0035, 8, 96),
+      new T.MeshBasicMaterial({ color: 0xfff0d2, transparent: true, opacity: 0.16, blending: T.AdditiveBlending, depthWrite: false }));
+    ln.rotation.x = Math.PI / 2; ln.position.y = 0.006;
+    stone.add(ln);
+    for (var ci = 0; ci < stone.children.length; ci++) stone.children[ci].scale.setScalar(0.166);
+  })();
+  stone.position.set(0, R + 0.075, 0);
   stone.rotation.set(0.20, 0.4, 0.06);
   stone.scale.setScalar(1.0);
   ring.add(stone);
@@ -394,7 +453,7 @@ renderer.setPixelRatio(DPR);
     fd.updateMatrix();
     stoneField.setMatrixAt(k, fd.matrix);
   }
-  scene.add(stoneField);
+  scene.add(stoneField); stoneField.visible = false;
 
   /* ---------------- gold dust ---------------- */
   var COUNT = small ? 90 : 520;
@@ -547,7 +606,7 @@ renderer.setPixelRatio(DPR);
       'gl_FragColor=vec4(c,1.0);}' });
 
   var finalMat = new T.ShaderMaterial({
-    uniforms: { tScene: { value: rtScene.texture }, tBloom: { value: rtB.texture }, uBloom: { value: small ? 0.0 : 0.07 },
+    uniforms: { tScene: { value: rtScene.texture }, tBloom: { value: rtB.texture }, uBloom: { value: small ? 0.05 : 0.07 },
       uTime: { value: 0 }, uCA: { value: 0.0013 }, uRes: { value: new T.Vector2(W0, H0) }, uVig: { value: 0.8 }, uGrain: { value: 0.05 } },
     vertexShader: VS, depthTest: false, depthWrite: false,
     fragmentShader: 'varying vec2 vUv;uniform sampler2D tScene;uniform sampler2D tBloom;uniform float uBloom;uniform float uTime;' +
@@ -901,18 +960,23 @@ renderer.setPixelRatio(DPR);
     var pp = reduce ? 0 : progress;
     applyCam(pp);
 
+    if (typeof inst !== 'undefined') inst.visible = pp > 0.105;
+
     if (!reduce && !window.__calm) {
-      ring.rotation.z = 0.18 + Math.sin(t * 0.24) * 0.05 + drag.target - asmA * 0.18;
-      ring.rotation.x = 1.16 + Math.sin(t * 0.19) * 0.045 + drag.targetTilt - asmA * 0.95;
       var heroB = Math.max(0, Math.min(1, (0.098 - pp) / 0.03));
+      var free = 1 - heroB;
+      ring.rotation.z = 0.18 + free * (Math.sin(t * 0.24) * 0.05 + drag.target) - asmA * 0.18;
+      ring.rotation.x = 1.16 + free * (Math.sin(t * 0.19) * 0.045 + drag.targetTilt) - asmA * 0.95;
       ringWrap.rotation.y = heroB * (small ? 0.80 : 1.05) + (1 - heroB) * (Math.sin(t * 0.23) * 0.42 + Math.sin(t * 0.07) * 0.10);
       drag.target *= 0.94; drag.targetTilt *= 0.94;
-      stoneField.rotation.y = t * 0.02;
+      stoneField.rotation.y = t * 0.02; stoneField.visible = false;
       pmat.uniforms.uTime.value = t;
       liquidMat.uniforms.uTime.value = t;
       liquid.visible = pp > 0.58 && pp < 0.655;
       finalMat.uniforms.uTime.value = t;
-      dust.position.x = Math.sin(t * 0.06) * 0.4;
+      dust.position.x = Math.sin(t * 0.06) * 0.4; dust.visible = pp > 0.03;
+      stone.visible = true; seat.visible = true; core.visible = false;
+      if (pp <= 0.05) { flash.visible = false; flashMat.opacity = 0; }
       jaliMat.uniforms.uTime.value = t;
       hazeMat.uniforms.uTime.value = t;
       if (glow) glow.material.opacity = 0;
@@ -1152,7 +1216,7 @@ renderer.setPixelRatio(DPR);
     var el = $(sel); if (!el) return;
     el.innerHTML = list.map(function (p) {
       var src = IMG[p.k];
-      return '<figure class="plate">' + (src ? '<img src="' + src + '" alt="' + p.s + '" loading="lazy">' : '') +
+      return '<figure class="plate">' + (src ? '<img src="' + src + '" alt="' + p.s + '" decoding="async">' : '') +
         '<figcaption>' + p.t + '</figcaption></figure>';
     }).join('');
   }
@@ -1160,7 +1224,7 @@ renderer.setPixelRatio(DPR);
     var el = $('#lookPlates'); if (!el) return;
     el.innerHTML = LOOK.map(function (p) {
       var src = IMG[p.k];
-      return '<figure class="plate">' + (src ? '<img src="' + src + '" alt="' + p.s + '" loading="lazy">' : '') +
+      return '<figure class="plate">' + (src ? '<img src="' + src + '" alt="' + p.s + '" decoding="async">' : '') +
         '<figcaption>' + p.t + '</figcaption></figure>';
     }).join('');
   }
@@ -1348,7 +1412,7 @@ renderer.setPixelRatio(DPR);
   function applyCfg() {
     var m = metals[cfg.metal];
     setMetal(cfg.metal);
-    stone.geometry = CUTS[cfg.cut].geo;
+    stone.geometry = facetTint(CUTS[cfg.cut].geo);
     haloGrp.visible = cfg.set === 'halo';
     bezelGrp.visible = cfg.set === 'bezel';
     var f = 1 + (cfg.size - 11) * 0.0125;
@@ -1743,12 +1807,86 @@ renderer.setPixelRatio(DPR);
   })();
 
   /* ---------- pause + init ---------- */
+
+  /* ---------- collection: one piece at a time ---------- */
+  (function () {
+    var box = $('#coll'); if (!box) return;
+    var stage = $('#collStage'), side = box.querySelector('.coll-side');
+    var imgs = $$('.coll-img', box), rail = $$('#collRail button'), prev = $('#collPrev'), next = $('#collNext');
+    var name = $('#collName'), meta = $('#collMeta'), price = $('#collPrice'), desc = $('#collDesc'), idx = $('#collIdx');
+    var DATA = [
+      { n: 'The Aureole Band', m: 'Rings \u00b7 18k gold', p: '\u20b94,80,000',
+        d: 'Cut from one gold band and set the whole way round with old-cut stones, so the light never finds a blank side.' },
+      { n: 'Meridian Solitaire', m: 'Rings \u00b7 white gold', p: '\u20b93,60,000',
+        d: 'One stone, raised on four claws so the pavilion is open on every side. The band is kept plain and thin.' },
+      { n: 'Nocturne Pendant', m: 'Necklaces \u00b7 18k chain', p: '\u20b96,20,000',
+        d: 'A pear old-cut hung from a hand-drawn chain, set low in the bezel so it sits against the skin rather than away from it.' },
+      { n: 'Nocturne Rose Drop', m: 'Necklaces \u00b7 rose gold', p: '\u20b95,40,000',
+        d: 'The same drop in rose gold, with the stone turned to face out. Warmer metal, the same quiet setting.' },
+      { n: 'Ashira Hoop', m: 'Earrings \u00b7 18k gold', p: '\u20b92,40,000',
+        d: 'A pav\u00e9 hoop, sold singly. Sized to sit close to the lobe, with the stones set so the hoop reads as one line of light.' },
+      { n: 'Ashira Drop', m: 'Earrings \u00b7 rose gold', p: '\u20b93,10,000',
+        d: 'The hoop drawn out into a drop, with a single stone at the end to weigh it. Sold singly, like its pair.' }
+    ];
+    var i = 0;
+    function show(k) {
+      k = (k + DATA.length) % DATA.length;
+      if (k === i && imgs[k].classList.contains('on')) return;
+      i = k;
+      for (var j = 0; j < imgs.length; j++) {
+        imgs[j].classList.toggle('on', j === i);
+        imgs[j].classList.toggle('out', j !== i);
+      }
+      for (var r = 0; r < rail.length; r++) rail[r].classList.toggle('on', r === i);
+      var d = DATA[i];
+      side.classList.remove('swap');
+      void side.offsetWidth;
+      name.textContent = d.n; meta.textContent = d.m; price.textContent = d.p; desc.textContent = d.d;
+      idx.textContent = ('0' + (i + 1)).slice(-2);
+      side.classList.add('swap');
+    }
+    prev.addEventListener('click', function () { show(i - 1); });
+    next.addEventListener('click', function () { show(i + 1); });
+    for (var rb = 0; rb < rail.length; rb++) (function (b) {
+      b.addEventListener('click', function () { show(parseInt(b.getAttribute('data-i'), 10)); });
+    })(rail[rb]);
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      var r = box.getBoundingClientRect();
+      if (r.bottom < 140 || r.top > window.innerHeight - 140) return;
+      show(i + (e.key === 'ArrowRight' ? 1 : -1));
+    });
+    var x0 = null, y0 = null;
+    stage.addEventListener('pointerdown', function (e) { x0 = e.clientX; y0 = e.clientY; });
+    stage.addEventListener('pointerup', function (e) {
+      if (x0 === null) return;
+      var dx = e.clientX - x0, dy = e.clientY - y0; x0 = null;
+      if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy)) show(i + (dx < 0 ? 1 : -1));
+    });
+    stage.addEventListener('pointercancel', function () { x0 = null; });
+    stage.addEventListener('wheel', function (e) {
+      if (Math.abs(e.deltaX) < 18) return;
+      e.preventDefault(); show(i + (e.deltaX > 0 ? 1 : -1));
+    }, { passive: false });
+    $('#collCta').addEventListener('click', function () {
+      var map = [0, 0, 1, 1, 2, 2], met = [0, 1, 0, 2, 0, 2];
+      if (typeof selectPiece === 'function') selectPiece(map[i]);
+      if (typeof setMetal === 'function') setMetal(met[i]);
+      goTo(0.262);
+    });
+    var key = ['card1', 'card2', 'card3', 'card4', 'card5', 'card6'];
+    for (var q = 0; q < imgs.length; q++) {
+      var src = IMG[key[q]];
+      if (src) imgs[q].src = src; else imgs[q].remove();
+    }
+  })();
   window.__s2 = { panel: renderPanel, cfg: openCfg, bag: function () { renderBag(); openOv('bagDrawer'); },
     wish: function () { renderWish(); openOv('wishDrawer'); }, search: openSearch, paper: setPaper, calm: setCalm,
     add: function () { addBag(cfgItem()); }, piece: function (i) { selectPiece(i); }, metal: function (i) { setMetal(i); }, act: function (p) { goTo(p); } };
   window.__s2paused = function () {
     return stack.length > 0 && !(cfg.on);
   };
+  ['aureole1','aureole2','nocturne1','nocturne2','ashira1','ashira2'].forEach(function (k) { if (IMG[k]) { var pi2 = new Image(); pi2.decoding = 'async'; pi2.src = IMG[k]; } });
   $$('.still[data-still]').forEach(function (el) {
     var k = el.getAttribute('data-still');
     if (IMG[k]) el.src = IMG[k]; else el.parentNode && el.parentNode.removeChild(el);
@@ -1799,7 +1937,7 @@ renderer.setPixelRatio(DPR);
 
   window.__solo = function (on) {
     dust.visible = !on;
-    stoneField.visible = !on;
+    stoneField.visible = false;
     if (glow) glow.visible = !on;
   };
 
