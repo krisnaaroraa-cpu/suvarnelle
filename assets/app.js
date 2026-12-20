@@ -378,8 +378,9 @@ renderer.setPixelRatio(DPR);
           if (lyr) m.layers.set(lyr);
           m.position.set(x, 0, 0);
           x += wdt + track;
-          letters.push({ m: m, bx: 0, sx: (Math.random() - 0.5) * 9, sy: (Math.random() - 0.5) * 6,
-            sz: (Math.random() - 0.5) * 10, rx: (Math.random() - 0.5) * 6, ry: (Math.random() - 0.5) * 6, rz: (Math.random() - 0.5) * 4 });
+          var SC = small ? { sx: 0.32, sz: 0.9, rot: 0.22 } : { sx: 9, sz: 10, rot: 1 };
+          letters.push({ m: m, bx: 0, sx: (Math.random() - 0.5) * SC.sx, sy: (Math.random() - 0.5) * 6,
+            sz: (Math.random() - 0.5) * SC.sz, rx: (Math.random() - 0.5) * 6 * SC.rot, ry: (Math.random() - 0.5) * 6 * SC.rot, rz: (Math.random() - 0.5) * 4 * SC.rot });
           grp.add(m);
         }
         var total = x - track, s2 = targetW / total;
@@ -390,7 +391,7 @@ renderer.setPixelRatio(DPR);
       wordHero = makeWord(small ? 3.3 : 4.7, 0x4a3816, 0.15, 1);
       wordHero.grp.position.set(small ? 0.0 : 1.9, small ? 4.20 : 2.12, -7.6);
       scene.add(wordHero.grp);
-      var closeW = small ? 8.2 * (window.innerWidth / window.innerHeight) : 6.2;
+      var closeW = small ? 7.83 * (window.innerWidth / window.innerHeight) : 6.2;
       wordClose = makeWord(closeW, 0x9c7c3c, 0.30, 0);
       wordClose.grp.position.set(0, 0.50, -36);
       wordClose.grp.visible = false;
@@ -707,8 +708,11 @@ renderer.setPixelRatio(DPR);
       a.style.transform = 'translate3d(0,' + shift.toFixed(1) + 'px,0)';
       if (o > 0.55) a.classList.add('on'); else a.classList.remove('on');
     }
-    var n = acts.length;
-    var idx = Math.min(n, Math.floor(pp * n) + 1);
+    var n = acts.length, idx = 1, bestO = -1;
+    for (var q = 0; q < n; q++) {
+      var qo = parseFloat(acts[q].style.opacity || '0');
+      if (qo > bestO + 1e-6) { bestO = qo; idx = q + 1; }
+    }
     if (pnum) pnum.textContent = (idx < 10 ? '0' : '') + idx + ' / ' + (n < 10 ? '0' : '') + n;
     for (var c = 0; c < chapters.length; c++) {
       var cs = 0.532 + c * 0.0095;
@@ -993,6 +997,13 @@ renderer.setPixelRatio(DPR);
       if (wordClose) wordClose.grp.visible = false;
     }
     layoutPieces(pp, dtMs);
+    /* framing of the hero ring, applied after the piece layout sets it */
+    var hw2 = Math.max(0, Math.min(1, Math.min((pp - 0.100) / 0.012, (0.146 - pp) / 0.008)));
+    if (hw2 > 0) ringWrap.position.x += (small ? 1.38 : 1.70) * hw2;
+    if (small) {
+      var hw7 = Math.max(0, Math.min(1, Math.min((pp - 0.512) / 0.033, (0.602 - pp) / 0.020)));
+      if (hw7 > 0) ringWrap.position.y -= 0.62 * hw7;
+    }
     var inColl = (pp >= 0.150 && pp <= 0.262);
     pendantWrap.visible = hoopWrap.visible = false;
     ringWrap.visible = !inColl && !(small && pp > 0.345 && pp < 0.448);
@@ -1919,6 +1930,27 @@ renderer.setPixelRatio(DPR);
   resize();
   requestAnimationFrame(loop);
   window.__v3 = { ok: true, dpr: DPR, small: small, reduce: reduce, hasWord: !!wordHero, pieces: pieces.length };
+  window.__dbg = function () {
+    var v = new T.Vector3();
+    function pr(x, y, z) { v.set(x, y, z).project(cam); return [Math.round((v.x * 0.5 + 0.5) * window.innerWidth), Math.round((-v.y * 0.5 + 0.5) * window.innerHeight)]; }
+    function ext(obj) {
+      var b = new T.Box3().setFromObject(obj);
+      if (!isFinite(b.min.x)) return null;
+      var xs = [], ys = [], i, x, y, z;
+      for (i = 0; i < 8; i++) {
+        x = (i & 1) ? b.max.x : b.min.x; y = (i & 2) ? b.max.y : b.min.y; z = (i & 4) ? b.max.z : b.min.z;
+        v.set(x, y, z).project(cam);
+        xs.push((v.x * 0.5 + 0.5) * window.innerWidth); ys.push((-v.y * 0.5 + 0.5) * window.innerHeight);
+      }
+      return [Math.round(Math.min.apply(null, xs)), Math.round(Math.min.apply(null, ys)), Math.round(Math.max.apply(null, xs)), Math.round(Math.max.apply(null, ys))];
+    }
+    return { pos: [+cam.position.x.toFixed(3), +cam.position.y.toFixed(3), +cam.position.z.toFixed(3)], fov: cam.fov,
+      aspect: +cam.aspect.toFixed(3), w: window.innerWidth, h: window.innerHeight,
+      o: pr(0, 0, 0), x1: pr(1, 0, 0), y1: pr(0, 1, 0),
+      band: bandGrp ? ext(bandGrp) : null,
+      word: (wordClose && wordClose.grp.visible) ? ext(wordClose.grp) : null,
+      rp: [+ringWrap.position.x.toFixed(3), +ringWrap.position.y.toFixed(3), +ringWrap.scale.x.toFixed(3)] };
+  };
   window.__boxes = function () {
     var mn, mx, i, v = new T.Vector3(), out = [];
     function rectOf(obj) {
@@ -1935,6 +1967,7 @@ renderer.setPixelRatio(DPR);
     for (var k = 0; k < pieces.length; k++) {
       if (pieces[k].wrap.visible && pieces[k].wrap.scale.x > 0.05) out.push({ piece: k, box: rectOf(pieces[k].wrap) });
     }
+    if (ringWrap && ringWrap.visible) out.push({ piece: 'ring', box: rectOf(ringWrap) });
     if (wordClose && wordClose.grp.visible) out.push({ piece: 'wordClose', box: rectOf(wordClose.grp) });
     if (wordHero && wordHero.grp.visible) out.push({ piece: 'wordHero', box: rectOf(wordHero.grp) });
     var best = 0, act = null;
