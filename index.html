@@ -46,12 +46,12 @@ body.lock{overflow:hidden;height:100vh}
 
 /* overlay acts */
 #overlay{position:fixed;inset:0;z-index:20;pointer-events:none}
-.act{position:absolute;inset:0;display:flex;align-items:center;padding:clamp(80px,12vh,140px) clamp(20px,5vw,80px);
+.panel{position:absolute;inset:0;display:flex;align-items:center;padding:clamp(80px,12vh,140px) clamp(20px,5vw,80px);
   opacity:0;will-change:opacity,transform}
-.act.on{pointer-events:none}
-.act.on .inner{pointer-events:auto}
-.act.on .cue{pointer-events:none}
-.act .inner{max-width:min(90vw,640px)}
+.panel.on{pointer-events:none}
+.panel.on .inner{pointer-events:auto}
+.panel.on .cue{pointer-events:none}
+.panel .inner{max-width:min(90vw,640px)}
 #hero{position:relative;min-height:100svh;justify-content:center}
 #hero::before{content:'';position:absolute;inset:0;pointer-events:none;z-index:1;
  background:radial-gradient(58% 50% at 50% 40%,rgba(6,4,3,0) 0%,rgba(6,4,3,.18) 62%,rgba(6,4,3,.62) 100%),
@@ -59,9 +59,9 @@ body.lock{overflow:hidden;height:100vh}
 #hero .inner{position:relative;z-index:2;max-width:min(94vw,1000px);width:100%;text-align:center;transform:translateY(2.8vh);text-shadow:0 2px 26px rgba(4,3,2,.75),0 1px 2px rgba(4,3,2,.55)}
 #hero .spec{justify-content:center}
 #hero .lede{margin-left:auto;margin-right:auto}
-.act.right{justify-content:flex-end;text-align:right}
-.act.right .inner{margin-left:auto}
-.act.bottom{align-items:flex-end;padding-bottom:clamp(40px,8vh,90px)}
+.panel.right{justify-content:flex-end;text-align:right}
+.panel.right .inner{margin-left:auto}
+.panel.bottom{align-items:flex-end;padding-bottom:clamp(40px,8vh,90px)}
 .eyebrow{font-size:9px;letter-spacing:.36em;text-transform:uppercase;color:rgba(198,161,91,.9);margin:0 0 18px}
 h1{font-family:var(--serif);font-weight:400;margin:0;font-size:clamp(44px,8.6vw,132px);line-height:.94;letter-spacing:-.02em}
 h1 em{font-family:var(--text);font-style:italic;color:var(--gold-l)}
@@ -93,7 +93,7 @@ p.lede{font-family:var(--text);font-size:clamp(16px,1.5vw,21px);line-height:1.62
 .pieces{display:flex;gap:16px;margin-top:20px}
 .pieces b{font-size:9px;letter-spacing:.26em;text-transform:uppercase;color:rgba(242,236,225,.34);font-weight:400;
   cursor:pointer;transition:color .4s;border-bottom:1px solid transparent;padding-bottom:4px}
-.pieces b.act{color:var(--gold-l);border-color:rgba(198,161,91,.6)}
+.pieces b.on{color:var(--gold-l);border-color:rgba(198,161,91,.6)}
 .filters{display:flex;gap:18px;margin:14px 0 18px}
 .filters b{font-size:9px;letter-spacing:.26em;text-transform:uppercase;color:rgba(242,236,225,.34);cursor:pointer;
   font-weight:400;transition:color .4s;border-bottom:1px solid transparent;padding-bottom:3px}
@@ -126,7 +126,7 @@ p.lede{font-family:var(--text);font-size:clamp(16px,1.5vw,21px);line-height:1.62
 .viewer-tag i{width:16px;height:1px;background:rgba(198,161,91,.7)}
 .metals{display:flex;gap:16px;margin-top:22px}
 .metals b{font-size:9px;letter-spacing:.26em;text-transform:uppercase;color:rgba(242,236,225,.34);font-weight:400;transition:color .4s}
-.metals b.act{color:var(--gold-l)}
+.metals b.on{color:var(--gold-l)}
 #dragHint{position:absolute;left:50%;bottom:12%;transform:translateX(-50%);font-size:9px;letter-spacing:.3em;
   text-transform:uppercase;color:rgba(242,236,225,.4);transition:opacity .6s}
 
@@ -172,16 +172,16 @@ footer .note{grid-column:1/-1;margin-top:18px;font-size:11px;line-height:1.7;col
 .chapters div{display:flex;align-items:baseline;gap:18px;font-family:var(--serif);font-size:clamp(22px,3.4vw,46px);
   color:rgba(242,236,225,.28);transition:color .6s ease,transform .6s ease}
 .chapters div i{font-family:var(--sans);font-style:normal;font-size:9px;letter-spacing:.3em;color:rgba(198,161,91,.6)}
-.chapters div.act{color:var(--ivory);transform:translateX(10px)}
+.chapters div.on{color:var(--ivory);transform:translateX(10px)}
 
 @media (max-width:760px){
-  .act{padding:96px 22px}
+  .panel{padding:96px 22px}
   .grid{grid-template-columns:repeat(2,1fr);gap:9px}
   .lineup{grid-template-columns:1fr;gap:8px}
   .card .thumb{height:62px}
   #gridAct .eyebrow{display:none}
   .card h3{font-size:13px}
-  .act .inner{max-width:100%}
+  .panel .inner{max-width:100%}
   #chrome .meta{display:none}
   form{grid-template-columns:1fr}
   footer{grid-template-columns:1fr 1fr}
@@ -595,26 +595,26 @@ body.cfgOpen #chrome .num{ opacity:0; transition:opacity .3s }
   #scroll{ display:none !important }
   #overlay{ position:static !important; inset:auto !important; display:block !important;
     pointer-events:auto !important; padding-bottom:0 }
-  #overlay .act{ position:static !important; inset:auto !important; display:block !important;
+  #overlay .panel{ position:static !important; inset:auto !important; display:block !important;
     opacity:1 !important; transform:none !important; align-items:stretch !important; text-align:left !important;
     padding:clamp(40px,8vh,96px) clamp(20px,6vw,80px) !important; will-change:auto !important; max-width:none }
-  #overlay .act .inner{ max-width:min(92vw,760px) !important; width:auto !important; margin:0 auto !important;
+  #overlay .panel .inner{ max-width:min(92vw,760px) !important; width:auto !important; margin:0 auto !important;
     pointer-events:auto !important }
-  #overlay .act.right .inner{ margin:0 auto !important }
-  #overlay .act.bottom{ align-items:stretch !important; padding-bottom:clamp(40px,8vh,96px) !important }
+  #overlay .panel.right .inner{ margin:0 auto !important }
+  #overlay .panel.bottom{ align-items:stretch !important; padding-bottom:clamp(40px,8vh,96px) !important }
   #overlay .cue{ display:none !important }
   #overlay #hero{ min-height:0 !important; padding-top:clamp(84px,15vh,150px) !important }
-  #overlay .act + .act{ border-top:1px solid rgba(242,236,225,.10) }
+  #overlay .panel + .panel{ border-top:1px solid rgba(242,236,225,.10) }
   .still{ display:block !important; width:100%; max-width:560px; margin:28px auto 0;
     border:1px solid rgba(242,236,225,.14) }
   .stillRow{ display:grid !important; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:26px }
   .stillRow .still{ margin:0; max-width:none }
   #close footer{ opacity:1 }
-  #overlay .act h2{ font-size:clamp(26px,3.2vw,40px) !important; max-width:24ch }
-  #overlay .act h1{ font-size:clamp(34px,5vw,64px) !important }
+  #overlay .panel h2{ font-size:clamp(26px,3.2vw,40px) !important; max-width:24ch }
+  #overlay .panel h1{ font-size:clamp(34px,5vw,64px) !important }
   body #chrome{ background:rgba(11,9,8,.94) }
   #chrome .num{ display:none }
-  body.paper #overlay .act + .act{ border-color:rgba(23,19,16,.12) }
+  body.paper #overlay .panel + .panel{ border-color:rgba(23,19,16,.12) }
 }
 /* closing act : the button has to be the brightest thing on the screen */
 #endAct .btn{ background:#E9D2A4; color:#14100C; border:1px solid #E9D2A4; padding:17px 30px; font-weight:400 }
@@ -626,8 +626,8 @@ body.cfgOpen #chrome .num{ opacity:0; transition:opacity .3s }
 
 @media (prefers-reduced-motion:reduce){
   #overlay .viewer-tag{ display:none !important }
-  #overlay .act .still{ height:clamp(190px,32vh,320px); object-fit:contain; background:transparent }
-  #overlay .act .stillRow .still{ height:clamp(150px,22vh,210px); object-fit:contain }
+  #overlay .panel .still{ height:clamp(190px,32vh,320px); object-fit:contain; background:transparent }
+  #overlay .panel .stillRow .still{ height:clamp(150px,22vh,210px); object-fit:contain }
 }
 
 /* configurator : the copy never sits on the jewellery */
@@ -669,6 +669,29 @@ body.paper #grid .card .thumb img,body.paper .coll-img{ mix-blend-mode:normal }
 .heart svg{display:block}
 .heart.on svg path{fill:rgba(231,207,160,.9);stroke:#E7CFA0}
 #panel .plates .plate:only-child{grid-column:1/-1;aspect-ratio:16/9}
+
+/* pass 8: copy clear of the ring, filter scrim, phone fit */
+.panel.push{justify-content:flex-end}
+.panel.push .inner{margin-left:auto}
+#filters{position:relative;isolation:isolate}
+#filters::before{content:'';position:absolute;left:-30px;right:-30px;top:-18px;bottom:-18px;z-index:-1;
+  background:radial-gradient(72% 130% at 50% 50%,rgba(5,4,3,.92) 0%,rgba(5,4,3,.62) 56%,rgba(5,4,3,0) 100%)}
+@media (max-width:760px){
+  .panel.push{justify-content:flex-start;align-items:flex-end;padding-bottom:clamp(28px,6vh,64px)}
+  .panel.push .inner{margin-left:0;max-width:100%}
+  #close{padding-top:56px;justify-content:flex-start}
+  #close .eyebrow{margin-bottom:12px}
+  #close h2{font-size:23px}
+  #close p.lede{margin-top:8px;font-size:14.5px;line-height:1.5}
+  #close form{margin-top:12px;gap:8px}
+  #close .field{gap:4px}
+  #close .field input,#close .field select{padding:5px 0}
+  #close .field .err{min-height:0}
+  #close footer{margin-top:12px;padding-top:16px;gap:10px 16px}
+  #close footer h5{margin-bottom:6px}
+  #close footer p{font-size:11px;line-height:1.55}
+  #close footer .note{font-size:9.5px;margin-top:6px}
+}
 </style>
 </head>
 <body>
@@ -699,7 +722,7 @@ body.paper #grid .card .thumb img,body.paper .coll-img{ mix-blend-mode:normal }
 </div>
 
 <div id="overlay">
-  <section class="act" id="hero" data-start="0" data-end="0.082">
+  <section class="panel" id="hero" data-start="0" data-end="0.082">
     <div class="inner">
       <p class="eyebrow">Chapter I &mdash; The Light</p>
       <h1 id="heroH1"><span class="l1">Light,</span><br><em><span>held</span> <span>still.</span></em></h1>
@@ -713,7 +736,7 @@ body.paper #grid .card .thumb img,body.paper .coll-img{ mix-blend-mode:normal }
     <img class="still" loading="lazy" decoding="async" width="1000" height="1000" data-still="emerald1" alt="The Emerald Cabochon, photographed on the bench">
   </section>
 
-  <section class="act" data-start="0.092" data-end="0.148">
+  <section class="panel push" id="house" data-start="0.092" data-end="0.148">
     <div class="inner">
       <p class="eyebrow">II &mdash; The House</p>
       <h2>We make few things.<br>We make them <em>slowly</em>.</h2>
@@ -721,7 +744,7 @@ body.paper #grid .card .thumb img,body.paper .coll-img{ mix-blend-mode:normal }
     </div>
   </section>
 
-  <section class="act bottom" id="collAct" data-start="0.158" data-end="0.252">
+  <section class="panel bottom" id="collAct" data-start="0.158" data-end="0.252">
     <div class="coll" id="coll">
       <div class="coll-stage" id="collStage">
         <div class="coll-frame" id="collFrame">
@@ -750,31 +773,31 @@ body.paper #grid .card .thumb img,body.paper .coll-img{ mix-blend-mode:normal }
     </div>
   </section>
 
-  <section class="act" id="viewerAct" data-start="0.262" data-end="0.352">
+  <section class="panel" id="viewerAct" data-start="0.262" data-end="0.352">
     <div class="inner" style="max-width:min(88vw,420px)">
       <p class="eyebrow">IV &mdash; The Piece</p>
       <h2 id="pieceName">The Emerald Cabochon</h2>
       <p class="lede" id="pieceDesc">One emerald, cut en cabochon and set in a plain band of eighteen-karat gold. Turn it.</p>
-      <div class="metals" id="metalRow"><b class="act">Yellow</b><b>White</b><b>Rose</b><b>Platinum</b></div>
+      <div class="metals" id="metalRow"><b class="on">Yellow</b><b>White</b><b>Rose</b><b>Platinum</b></div>
       <div class="viewer-tag"><i></i><span id="viewerState">Drag to turn</span></div>
     </div>
   </section>
 
-  <section class="act right" id="gridAct" data-start="0.362" data-end="0.432">
+  <section class="panel right" id="gridAct" data-start="0.362" data-end="0.432">
     <div class="inner" style="max-width:min(88vw,600px)">
       <p class="eyebrow">V &mdash; The Catalogue</p>
       <div class="filters" id="filters"><b class="on" data-cat="all">All</b><b data-cat="rings">Rings</b><b data-cat="necklaces">Necklaces</b></div>
       <div class="grid" id="grid">
         <button class="card" data-piece="0" data-metal="0" data-cat="rings"><span class="thumb"><svg viewBox="0 0 40 40"><circle cx="20" cy="24" r="9" fill="none" stroke="#c9a259" stroke-width="1.6"/><ellipse cx="20" cy="17" rx="5" ry="3.4" fill="#2f6b4f"/></svg></span><i>01</i><h3>The Emerald Cabochon</h3><p>Rings &middot; 18k gold</p><b>&#8377;8,40,000</b></button>
-        <button class="card" data-piece="0" data-metal="0" data-cat="rings"><span class="thumb"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="9" fill="none" stroke="#c9a259" stroke-width="1.8" stroke-dasharray="1.6 1.6"/></svg></span><i>02</i><h3>The Eternity Band</h3><p>Rings &middot; 18k gold</p><b>&#8377;4,80,000</b></button>
-        <button class="card" data-piece="0" data-metal="0" data-cat="rings"><span class="thumb"><svg viewBox="0 0 40 40"><circle cx="20" cy="25" r="8" fill="none" stroke="#c9a259" stroke-width="1.6"/><path d="M20 10 l4.6 4.6 -4.6 4.6 -4.6 -4.6 z" fill="#8c1220"/></svg></span><i>03</i><h3>The Ruby Solitaire</h3><p>Rings &middot; 18k gold</p><b>&#8377;5,40,000</b></button>
-        <button class="card" data-piece="0" data-metal="0" data-cat="rings"><span class="thumb"><svg viewBox="0 0 40 40"><circle cx="20" cy="25" r="8" fill="none" stroke="#c9a259" stroke-width="1.6"/><ellipse cx="20" cy="16" rx="7" ry="5.4" fill="none" stroke="#c9a259" stroke-width="1.5"/></svg></span><i>04</i><h3>The Jaipur Signet</h3><p>Rings &middot; 18k gold</p><b>&#8377;3,60,000</b></button>
-        <button class="card" data-piece="0" data-metal="0" data-cat="necklaces"><span class="thumb"><svg viewBox="0 0 40 40"><path d="M12 6 q8 9 16 0" fill="none" stroke="#c9a259" stroke-width="1.2"/><circle cx="20" cy="24" r="7" fill="none" stroke="#c9a259" stroke-width="1.6"/><circle cx="20" cy="24" r="5" fill="#1b3f8c"/></svg></span><i>05</i><h3>The Sapphire Pendant</h3><p>Necklaces &middot; 18k gold</p><b>&#8377;6,20,000</b></button>
+        <button class="card" data-piece="1" data-metal="0" data-cat="rings"><span class="thumb"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="9" fill="none" stroke="#c9a259" stroke-width="1.8" stroke-dasharray="1.6 1.6"/></svg></span><i>02</i><h3>The Eternity Band</h3><p>Rings &middot; 18k gold</p><b>&#8377;4,80,000</b></button>
+        <button class="card" data-piece="2" data-metal="0" data-cat="rings"><span class="thumb"><svg viewBox="0 0 40 40"><circle cx="20" cy="25" r="8" fill="none" stroke="#c9a259" stroke-width="1.6"/><path d="M20 10 l4.6 4.6 -4.6 4.6 -4.6 -4.6 z" fill="#8c1220"/></svg></span><i>03</i><h3>The Ruby Solitaire</h3><p>Rings &middot; 18k gold</p><b>&#8377;5,40,000</b></button>
+        <button class="card" data-piece="3" data-metal="0" data-cat="rings"><span class="thumb"><svg viewBox="0 0 40 40"><circle cx="20" cy="25" r="8" fill="none" stroke="#c9a259" stroke-width="1.6"/><ellipse cx="20" cy="16" rx="7" ry="5.4" fill="none" stroke="#c9a259" stroke-width="1.5"/></svg></span><i>04</i><h3>The Jaipur Signet</h3><p>Rings &middot; 18k gold</p><b>&#8377;3,60,000</b></button>
+        <button class="card" data-piece="4" data-metal="0" data-cat="necklaces"><span class="thumb"><svg viewBox="0 0 40 40"><path d="M12 6 q8 9 16 0" fill="none" stroke="#c9a259" stroke-width="1.2"/><circle cx="20" cy="24" r="7" fill="none" stroke="#c9a259" stroke-width="1.6"/><circle cx="20" cy="24" r="5" fill="#1b3f8c"/></svg></span><i>05</i><h3>The Sapphire Pendant</h3><p>Necklaces &middot; 18k gold</p><b>&#8377;6,20,000</b></button>
       </div>
     </div>
   </section>
 
-  <section class="act" id="asmAct" data-start="0.442" data-end="0.522">
+  <section class="panel" id="asmAct" data-start="0.442" data-end="0.522">
     <div class="inner" style="max-width:min(88vw,520px)">
       <p class="eyebrow">VI &mdash; The Bench</p>
       <h2>Twelve parts.<br><em>One</em> bench.</h2>
@@ -782,26 +805,27 @@ body.paper #grid .card .thumb img,body.paper .coll-img{ mix-blend-mode:normal }
     </div>
   </section>
 
-  <section class="act" data-start="0.532" data-end="0.582">
+  <section class="panel" data-start="0.532" data-end="0.582">
     <div class="inner">
       <p class="eyebrow">VII &mdash; The Chapters</p>
       <div class="chapters" id="chapters">
-        <div><i>01</i>Aureole</div>
-        <div><i>02</i>Nocturne</div>
-        <div><i>03</i>Ashira</div>
-        <div><i>04</i>The Vault</div>
+        <div><i>01</i>The Emerald Cabochon</div>
+        <div><i>02</i>The Eternity Band</div>
+        <div><i>03</i>The Ruby Solitaire</div>
+        <div><i>04</i>The Jaipur Signet</div>
+        <div><i>05</i>The Sapphire Pendant</div>
       </div>
     </div>
   </section>
 
-  <section class="act" id="liquidAct" data-start="0.592" data-end="0.652">
+  <section class="panel" id="liquidAct" data-start="0.592" data-end="0.652">
     <div class="inner">
       <p class="eyebrow">VIII &mdash; Gold, in motion</p>
       <h2>A stone outlives<br>the hands that cut it.<br><em>We work as if it will.</em></h2>
     </div>
   </section>
 
-  <section class="act" id="close" data-start="0.662" data-end="0.775">
+  <section class="panel" id="close" data-start="0.662" data-end="0.775">
     <div class="inner">
       <p class="eyebrow">IX &mdash; Enquiries</p>
       <h2>Private viewings,<br>by appointment.</h2>
@@ -826,14 +850,14 @@ body.paper #grid .card .thumb img,body.paper .coll-img{ mix-blend-mode:normal }
     </div>
   </section>
 
-  <section class="act" id="endAct" data-start="0.785" data-end="1.01">
+  <section class="panel" id="endAct" data-start="0.785" data-end="1.01">
     <div class="inner">
       <p class="eyebrow">Suvarnelle &middot; Jaipur &middot; est. 1974</p>
       <a class="btn" href="#appt" id="ctaBtn">Request a private viewing</a>
     </div>
   </section>
 
-<script>window.__IMG={"ashira1":"assets/img/ashira1.jpg","ashira2":"assets/img/ashira2.jpg","aureole1":"assets/img/aureole1.jpg","aureole2":"assets/img/aureole2.jpg","card1":"assets/img/card1.jpg","card2":"assets/img/card2.jpg","card3":"assets/img/card3.jpg","card4":"assets/img/card4.jpg","card5":"assets/img/card5.jpg","card6":"assets/img/card6.jpg","emerald1":"assets/img/emerald1.jpg","nocturne1":"assets/img/nocturne1.jpg","nocturne2":"assets/img/nocturne2.jpg","pave1":"assets/img/pave1.jpg","pendant1":"assets/img/pendant1.jpg","ruby1":"assets/img/ruby1.jpg","signet1":"assets/img/signet1.jpg","th-emerald":"assets/img/th-emerald.jpg","th-pave":"assets/img/th-pave.jpg","th-pendant":"assets/img/th-pendant.jpg","th-ruby":"assets/img/th-ruby.jpg","th-signet":"assets/img/th-signet.jpg"};</script>
+<script>window.__IMG={"emerald1":"assets/img/emerald1.jpg","pave1":"assets/img/pave1.jpg","pendant1":"assets/img/pendant1.jpg","ruby1":"assets/img/ruby1.jpg","signet1":"assets/img/signet1.jpg","th-emerald":"assets/img/th-emerald.jpg","th-pave":"assets/img/th-pave.jpg","th-pendant":"assets/img/th-pendant.jpg","th-ruby":"assets/img/th-ruby.jpg","th-signet":"assets/img/th-signet.jpg"};</script>
 </div>
 
 <!-- stage two -->
@@ -892,7 +916,7 @@ body.paper #grid .card .thumb img,body.paper .coll-img{ mix-blend-mode:normal }
   </div>
   <div class="wrap">
     <input id="searchIn" type="search" placeholder="A piece, a stone, a page" autocomplete="off" aria-label="Search the house" aria-controls="searchRes">
-    <p class="hint">Try &ldquo;hoop&rdquo;, &ldquo;old cut&rdquo;, &ldquo;sizing&rdquo; or &ldquo;appointment&rdquo;</p>
+    <p class="hint">Try &ldquo;emerald&rdquo;, &ldquo;old cut&rdquo;, &ldquo;sizing&rdquo; or &ldquo;appointment&rdquo;</p>
     <div class="res" id="searchRes" role="listbox" aria-label="Results"></div>
   </div>
 </div>
@@ -925,7 +949,7 @@ body.paper #grid .card .thumb img,body.paper .coll-img{ mix-blend-mode:normal }
   <div class="cols">
     <div class="pane left">
       <p class="eyebrow">The bench</p>
-      <h2 id="cfgTitle">Configure the Aureole</h2>
+      <h2 id="cfgTitle">Configure the emerald</h2>
       <p class="sub">Every combination is drawn, raised and set to order. The piece on the bench is the piece you are choosing.</p>
 
       <div class="grp">
@@ -939,9 +963,9 @@ body.paper #grid .card .thumb img,body.paper .coll-img{ mix-blend-mode:normal }
       </div>
 
       <div class="grp">
-        <h5>Stone <em id="cutName">Old-cut round</em></h5>
+        <h5>Stone <em id="cutName">Cabochon</em></h5>
         <div class="opts" id="cfgCut" role="group" aria-label="Stone cut">
-          <button data-cut="old" aria-pressed="true">Old-cut round</button>
+          <button data-cut="old" aria-pressed="true">Cabochon</button>
           <button data-cut="step" aria-pressed="false">Step cut</button>
           <button data-cut="oval" aria-pressed="false">Oval</button>
         </div>
@@ -976,9 +1000,9 @@ body.paper #grid .card .thumb img,body.paper .coll-img{ mix-blend-mode:normal }
     <div class="pane mid" aria-hidden="true"></div>
 
     <div class="pane right">
-      <div class="name" id="cfgTitleName">The Aureole Band</div>
-      <div class="kind" id="cfgKind">Yellow gold &middot; old-cut round &middot; solitaire</div>
-      <div class="price" id="cfgPrice">&#8377;4,80,000</div>
+      <div class="name" id="cfgTitleName">The Emerald Cabochon</div>
+      <div class="kind" id="cfgKind">Yellow gold &middot; cabochon &middot; solitaire</div>
+      <div class="price" id="cfgPrice">&#8377;8,40,000</div>
       <div class="lead" id="cfgLead">Six to eight weeks at the bench</div>
       <div class="brk" id="cfgBrk"></div>
       <div class="acts">
@@ -1041,7 +1065,7 @@ body.paper #grid .card .thumb img,body.paper .coll-img{ mix-blend-mode:normal }
 <template id="t-lookbook">
   <div class="ph">
     <p class="eyebrow">Lookbook &middot; MMXXVI</p>
-    <h2>Eleven pieces. One window.</h2>
+    <h2>Five pieces. One window.</h2>
     <p class="stand">Photographed on the bench, in the north light, at eleven in the morning. No retouching beyond the dust.</p>
   </div>
   <div class="plates" id="lookPlates" style="grid-template-columns:repeat(3,1fr)"></div>
@@ -1170,7 +1194,7 @@ body.paper #grid .card .thumb img,body.paper .coll-img{ mix-blend-mode:normal }
         <div class="fgrid">
           <div class="field" id="cName"><label for="cmName">Name</label><input id="cmName" type="text" placeholder="Your name" autocomplete="name"><span class="err"></span></div>
           <div class="field" id="cMail"><label for="cmMail">Email</label><input id="cmMail" type="email" placeholder="name@example.com" autocomplete="email"><span class="err"></span></div>
-          <div class="field" id="cKind"><label for="cmKind">What it is</label><select id="cmKind"><option value="">Choose one</option><option>A ring</option><option>A pendant</option><option>Earrings</option><option>A bracelet</option><option>Not sure yet</option></select><span class="err"></span></div>
+          <div class="field" id="cKind"><label for="cmKind">What it is</label><select id="cmKind"><option value="">Choose one</option><option>A ring</option><option>A necklace</option><option>Not sure yet</option></select><span class="err"></span></div>
           <div class="field" id="cBudget"><label for="cmBudget">Budget</label><select id="cmBudget"><option value="">Choose one</option><option>&#8377;3.5L to 6L</option><option>&#8377;6L to 12L</option><option>&#8377;12L to 25L</option><option>Above &#8377;25L</option></select><span class="err"></span></div>
         </div>
         <div class="field" id="cNote"><label for="cmNote">The occasion, and when</label><input id="cmNote" type="text" placeholder="A wedding in February"><span class="err"></span></div>

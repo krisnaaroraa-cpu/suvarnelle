@@ -390,7 +390,8 @@ renderer.setPixelRatio(DPR);
       wordHero = makeWord(small ? 3.3 : 4.7, 0x4a3816, 0.15, 1);
       wordHero.grp.position.set(small ? 0.0 : 1.9, small ? 4.20 : 2.12, -7.6);
       scene.add(wordHero.grp);
-      wordClose = makeWord(6.2, 0x9c7c3c, 0.30, 0);
+      var closeW = small ? 8.2 * (window.innerWidth / window.innerHeight) : 6.2;
+      wordClose = makeWord(closeW, 0x9c7c3c, 0.30, 0);
       wordClose.grp.position.set(0, 0.50, -36);
       wordClose.grp.visible = false;
       scene.add(wordClose.grp);
@@ -675,7 +676,7 @@ renderer.setPixelRatio(DPR);
   }
 
   /* ---------------- scroll state ---------------- */
-  var acts = [].slice.call(doc.querySelectorAll('#overlay > section.act'));
+  var acts = [].slice.call(doc.querySelectorAll('#overlay > section.panel'));
   var pnum = doc.getElementById('pnum');
   var chapters = [].slice.call(doc.querySelectorAll('#chapters div'));
   var progress = 0, targetProgress = 0;
@@ -710,8 +711,8 @@ renderer.setPixelRatio(DPR);
     var idx = Math.min(n, Math.floor(pp * n) + 1);
     if (pnum) pnum.textContent = (idx < 10 ? '0' : '') + idx + ' / ' + (n < 10 ? '0' : '') + n;
     for (var c = 0; c < chapters.length; c++) {
-      var cs = 0.532 + c * 0.012;
-      if (pp > cs && pp < cs + 0.0135) chapters[c].classList.add('act'); else chapters[c].classList.remove('act');
+      var cs = 0.532 + c * 0.0095;
+      if (pp > cs && pp < cs + 0.0115) chapters[c].classList.add('on'); else chapters[c].classList.remove('on');
     }
   }
 
@@ -766,7 +767,7 @@ renderer.setPixelRatio(DPR);
     var m = metals[metalIdx];
     goldMat.color.setHex(m.color); goldMat.roughness = m.rough;
     seatMat.color.setHex(m.color);
-    if (metalRow) [].slice.call(metalRow.children).forEach(function (b, j) { b.className = j === metalIdx ? 'act' : ''; });
+    if (metalRow) [].slice.call(metalRow.children).forEach(function (b, j) { b.className = j === metalIdx ? 'on' : ''; });
     if (viewerState) viewerState.textContent = m.name + ' \u00B7 drag to turn';
   }
   function chime() {
@@ -791,7 +792,7 @@ renderer.setPixelRatio(DPR);
     var n1 = doc.getElementById('pieceName'), d1 = doc.getElementById('pieceDesc');
     if (n1) n1.textContent = m.name;
     if (d1) d1.textContent = m.desc;
-    if (pieceRow) [].slice.call(pieceRow.children).forEach(function (b, j) { b.className = j === sel ? 'act' : ''; });
+    if (pieceRow) [].slice.call(pieceRow.children).forEach(function (b, j) { b.className = j === sel ? 'on' : ''; });
     var lineup = doc.getElementById('lineup');
     if (lineup) [].slice.call(lineup.children).forEach(function (b, j) { b.classList.toggle('on', j === sel); });
     if (viewerState) viewerState.textContent = metals[metalIdx].name + ' - drag to turn';
@@ -1267,7 +1268,7 @@ renderer.setPixelRatio(DPR);
 
   /* ---------- delegated navigation ---------- */
   doc.addEventListener('click', function (e) {
-    var n = e.target.closest && e.target.closest('[data-view],[data-open],[data-go],[data-article],[data-legal]');
+    var n = e.target.closest && e.target.closest('[data-view],[data-open],[data-go],[data-article],[data-legal],[data-piecego]');
     if (!n) return;
     e.preventDefault();
     var v = n.getAttribute('data-view'), o = n.getAttribute('data-open'),
@@ -1280,6 +1281,12 @@ renderer.setPixelRatio(DPR);
       return;
     }
     if (a !== null && a !== undefined) { renderPanel('article', { article: +a }); history.replaceState(null, '', '#/journal/' + a); return; }
+    if (n && n.getAttribute && n.getAttribute('data-piecego') !== null) {
+      var pgk = +n.getAttribute('data-piecego');
+      if (stack.length) closeTop();
+      setTimeout(function () { if (window.__collShow) window.__collShow(pgk); goTo(0.205); }, 240);
+      return;
+    }
     if (g) { if (stack.length) closeTop(); setTimeout(function () { goTo(parseFloat(g)); }, 220); }
   });
 
@@ -1308,7 +1315,7 @@ renderer.setPixelRatio(DPR);
   var cfg = window.__cfg = { on: false, turn: 0.5, metal: 0, cut: 'old', set: 'solo', size: 11, eng: '', piece: 0 };
   var cfgEl = $('#cfg');
   var CUTS = {
-    old: { n: 'Old-cut round', d: 0, wk: 0, geo: stone.geometry },
+    old: { n: 'Cabochon', d: 0, wk: 0, geo: stone.geometry },
     step: { n: 'Step cut', d: 42000, wk: 1, geo: null },
     oval: { n: 'Oval', d: 28000, wk: 0, geo: null }
   };
@@ -1390,7 +1397,7 @@ renderer.setPixelRatio(DPR);
   engMesh.visible = false;
 
   /* price */
-  var PRICE = { base: 480000, engrave: 4500, perSize: 9000 };
+  var PRICE = { base: 840000, engrave: 4500, perSize: 9000 };
   var METALD = [0, 18000, 12000, 96000];
   var SETD = { solo: 0, halo: 78000, bezel: 36000 };
   var SETN = { solo: 'Solitaire', halo: 'Halo', bezel: 'Bezel' };
@@ -1485,10 +1492,10 @@ renderer.setPixelRatio(DPR);
      STAGE TWO : bag, saved pieces, commerce
      ============================================================ */
   var bag = store.get('bag', []), wish = store.get('wish', []);
-  function cfgKey() { return 'aureole|' + cfg.metal + '|' + cfg.cut + '|' + cfg.set + '|' + cfg.size + '|' + cfg.eng; }
+  function cfgKey() { return 'emerald|' + cfg.metal + '|' + cfg.cut + '|' + cfg.set + '|' + cfg.size + '|' + cfg.eng; }
   function cfgItem() {
     return {
-      key: cfgKey(), name: 'The Aureole Band', qty: 1, price: priceNow(),
+      key: cfgKey(), name: 'The Emerald Cabochon', qty: 1, price: priceNow(),
       opts: metals[cfg.metal].name + ' \u00B7 ' + CUTS[cfg.cut].n.toLowerCase() + ' \u00B7 ' + SETN[cfg.set].toLowerCase() + ' \u00B7 size ' + cfg.size +
         (cfg.eng ? ' \u00B7 \u201C' + cfg.eng + '\u201D' : '')
     };
@@ -1541,12 +1548,14 @@ renderer.setPixelRatio(DPR);
     var h = e.target.closest && e.target.closest('[data-heart]');
     if (h) { toggleWish(h); }
   });
-  function pieceByKey(k) {
-    var P = [{ n: 'The Aureole Band', p: 480000, o: 'Old-cut diamond, 18k gold' },
-             { n: 'Nocturne Pendant', p: 620000, o: 'Pear old-cut on an 18k chain' },
-             { n: 'Ashira Hoop', p: 240000, o: 'Pave hoop, 18k gold, sold singly' }];
-    return P[k] || P[0];
-  }
+  var PIECE_LIST = [
+    { n: 'The Emerald Cabochon', p: 840000, o: 'Emerald cabochon, 18k gold' },
+    { n: 'The Eternity Band', p: 480000, o: 'Old-cut pav\u00e9, 18k gold' },
+    { n: 'The Ruby Solitaire', p: 540000, o: 'Ruby on four claws, 18k gold' },
+    { n: 'The Jaipur Signet', p: 360000, o: 'Flat oval face, 18k gold' },
+    { n: 'The Sapphire Pendant', p: 620000, o: 'Sapphire in a low bezel, 18k gold' }
+  ];
+  function pieceByKey(k) { return PIECE_LIST[k] || PIECE_LIST[0]; }
   function toggleWish(btn) {
     var k = +btn.getAttribute('data-heart'), P = pieceByKey(k);
     var item = { key: 'p' + k, name: P.n, opts: P.o, price: P.p };
@@ -1595,7 +1604,7 @@ renderer.setPixelRatio(DPR);
     { t: 'The Sapphire Pendant', k: 'Necklaces \u00B7 18k gold \u00B7 \u20B96,20,000', s: 'Piece', go: 0.30, keys: 'sapphire pendant necklace bezel blue stone' },
     { t: 'Configure a piece', k: 'Metal, stone, setting, size, engraving', s: 'The bench', open: 'cfg', keys: 'configure configurator customise build your own price' },
     { t: 'The Atelier', k: 'Four goldsmiths, one bench, since 1974', s: 'House', view: 'atelier', keys: 'atelier workshop bench jaipur haveli maker craft' },
-    { t: 'Lookbook', k: 'Eleven pieces in the north light', s: 'House', view: 'lookbook', keys: 'lookbook photographs pieces collection images' },
+    { t: 'Lookbook', k: 'Five pieces in the north light', s: 'House', view: 'lookbook', keys: 'lookbook photographs pieces collection images' },
     { t: 'Journal', k: 'Notes from the bench', s: 'Reading', view: 'journal', keys: 'journal articles old cuts north window hallmark writing' },
     { t: 'On old cuts', k: 'November 2026 \u00B7 4 minutes', s: 'Journal', article: 0, keys: 'old cut diamond candlelight brilliant antique' },
     { t: 'The north window', k: 'October 2026 \u00B7 4 minutes', s: 'Journal', article: 1, keys: 'north window light grading jaipur stones' },
@@ -1691,16 +1700,21 @@ renderer.setPixelRatio(DPR);
       if (!ok) return;
       var occ = doc.getElementById('gfOcc').value, bud = doc.getElementById('gfBud').value, who = doc.getElementById('gfFor').value;
       var pick;
-      if (occ === 'first' || bud === '2') pick = { n: 'The Ashira Hoop', p: 240000, w: 'A first piece should be one thing, worn every day. A single pave hoop is the least ceremonial piece in the house and the one that gets worn the most. Buy one, or two if you know they will want the pair.' };
-      else if (occ === 'wedding' || bud === '8' || (occ === 'anniversary' && bud === '4')) pick = { n: 'The Nocturne Pendant', p: 620000, w: 'A pear old-cut on a fine chain sits clear of the collarbone, so it reads at a distance across a room and still disappears under a collar on a Tuesday. For a wedding, this is the piece that gets worn after the wedding.' };
-      else pick = { n: 'The Aureole Band', p: 480000, w: 'The Aureole is the house in one object: a band drawn by hand, set all the way round, with nothing on it that is only there to be looked at. It is the piece to choose when you do not know the answer, because it is not a guess.' };
+      if (bud === '2') pick = { k: 3, n: 'The Jaipur Signet', p: 360000, w: 'A flat oval face on a plain shank, left unengraved. A first piece should be something its owner can add to later, and this one is meant to be cut one day by the person wearing it.' };
+      else if (bud === '8') pick = { k: 0, n: 'The Emerald Cabochon', p: 840000, w: 'The house in one object: a single emerald cut en cabochon and set in a plain band, so the colour is the whole of the ornament. It is the piece to choose when you do not know the answer, because it is not a guess.' };
+      else if (occ === 'wedding' || occ === 'first') pick = { k: 1, n: 'The Eternity Band', p: 480000, w: 'Old-cut stones set shoulder to shoulder the whole way round, so there is no front to it and nothing to turn to the light. It is the piece that gets worn after the wedding, and then every day.' };
+      else if (occ === 'anniversary') pick = { k: 2, n: 'The Ruby Solitaire', p: 540000, w: 'One ruby held high on four claws, with the band kept thin beneath it. It is the only red thing in the house, which is why it reads from across a table.' };
+      else pick = { k: 4, n: 'The Sapphire Pendant', p: 620000, w: 'A blue sapphire set low in a gold bezel, with the bail kept small so the stone sits against the skin rather than standing off it.' };
       var out = doc.getElementById('giftOut');
       if (out) {
+        var act2 = pick.k === 0
+          ? '<button class="btn" data-open="cfg">Configure it</button>'
+          : '<button class="btn" data-piecego="' + pick.k + '">See this piece</button>';
         out.innerHTML = '<div style="border-top:1px solid var(--line-g);padding-top:22px"><p class="eyebrow">The house suggests</p>' +
           '<h3 style="font-family:var(--serif);font-weight:400;font-size:clamp(22px,3vw,34px);margin:0;color:var(--ivory)">' + pick.n + '</h3>' +
           '<p style="font-family:var(--text);font-size:16.5px;line-height:1.7;color:rgba(242,236,225,.72);margin:14px 0 0">' + pick.w + '</p>' +
           '<p style="font-family:var(--text);font-size:15px;color:var(--gold-l);margin-top:14px">From ' + inr(pick.p) + '</p>' +
-          '<div class="ctaRow"><button class="btn" data-open="cfg">Configure it</button><button class="btn ghost" data-view="visit">See it in the hand</button></div></div>';
+          '<div class="ctaRow">' + act2 + '<button class="btn ghost" data-view="visit">See it in the hand</button></div></div>';
         out.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' });
       }
       chime();
@@ -1844,6 +1858,7 @@ renderer.setPixelRatio(DPR);
       idx.textContent = ('0' + (i + 1)).slice(-2);
       side.classList.add('swap');
     }
+    window.__collShow = function (k) { show(k); };
     prev.addEventListener('click', function () { show(i - 1); });
     next.addEventListener('click', function () { show(i + 1); });
     for (var rb = 0; rb < rail.length; rb++) (function (b) {
@@ -1923,7 +1938,7 @@ renderer.setPixelRatio(DPR);
     if (wordClose && wordClose.grp.visible) out.push({ piece: 'wordClose', box: rectOf(wordClose.grp) });
     if (wordHero && wordHero.grp.visible) out.push({ piece: 'wordHero', box: rectOf(wordHero.grp) });
     var best = 0, act = null;
-    [].slice.call(doc.querySelectorAll('#overlay > section.act')).forEach(function (a) {
+    [].slice.call(doc.querySelectorAll('#overlay > section.panel')).forEach(function (a) {
       var o = parseFloat(a.style.opacity || '0');
       if (o > best) { best = o; act = a; }
     });
