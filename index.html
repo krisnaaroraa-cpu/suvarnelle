@@ -73,6 +73,40 @@ p.lede{font-family:var(--text);font-size:clamp(16px,1.5vw,21px);line-height:1.62
 @keyframes cue{0%,100%{transform:scaleY(.4);opacity:.4}50%{transform:scaleY(1);opacity:1}}
 #hero h1 span{display:inline-block;will-change:transform,opacity}
 
+/* collection + catalogue */
+.lineup{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2.4vw,30px);margin-top:clamp(14px,2.2vh,22px)}
+.lineup .piece{opacity:.34;transition:opacity .55s ease}
+.lineup .piece.on{opacity:1}
+.lineup .piece i{font-style:normal;font-size:9px;letter-spacing:.3em;color:rgba(198,161,91,.75);margin-right:10px}
+.lineup .piece h3{display:inline;font-family:var(--serif);font-weight:400;font-size:clamp(17px,1.9vw,24px);margin:0}
+.lineup .piece p{font-family:var(--text);font-size:14px;color:var(--muted);margin:3px 0 0}
+.lineup .piece b{font-size:11px;letter-spacing:.12em;color:var(--gold-l);font-weight:400}
+.pieces{display:flex;gap:16px;margin-top:20px}
+.pieces b{font-size:9px;letter-spacing:.26em;text-transform:uppercase;color:rgba(242,236,225,.34);font-weight:400;
+  cursor:pointer;transition:color .4s;border-bottom:1px solid transparent;padding-bottom:4px}
+.pieces b.act{color:var(--gold-l);border-color:rgba(198,161,91,.6)}
+.filters{display:flex;gap:18px;margin:14px 0 18px}
+.filters b{font-size:9px;letter-spacing:.26em;text-transform:uppercase;color:rgba(242,236,225,.34);cursor:pointer;
+  font-weight:400;transition:color .4s;border-bottom:1px solid transparent;padding-bottom:3px}
+.filters b.act{color:var(--gold-l);border-color:rgba(198,161,91,.55)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.card{display:block;text-align:left;background:rgba(255,255,255,.018);border:1px solid rgba(198,161,91,.16);
+  padding:12px 12px 14px;cursor:pointer;color:inherit;font:inherit;transition:border-color .45s,transform .45s,background .45s}
+.card:hover{border-color:rgba(198,161,91,.55);transform:translateY(-2px);background:rgba(255,255,255,.035)}
+.card .thumb{display:block;height:66px;margin-bottom:8px;opacity:.9}
+.card .thumb svg{height:100%;width:auto;display:block;margin:0 auto}
+.card i{font-style:normal;font-size:8px;letter-spacing:.3em;color:rgba(198,161,91,.7)}
+.card h3{font-family:var(--serif);font-weight:400;font-size:15px;margin:4px 0 2px;line-height:1.15}
+.card p{font-size:10px;letter-spacing:.06em;color:rgba(242,236,225,.42);margin:0 0 6px}
+.card b{font-size:10px;letter-spacing:.1em;color:var(--gold-l);font-weight:400}
+.card.hide{display:none}
+#endAct{align-items:flex-end;justify-content:center;padding-bottom:clamp(56px,11vh,116px)}
+#endAct .inner{display:flex;flex-direction:column;align-items:center;max-width:100%}
+.btn{display:inline-block;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-l);
+  border:1px solid rgba(198,161,91,.55);padding:16px 32px;text-decoration:none;cursor:pointer;
+  background:rgba(11,9,8,.25);transition:background .45s,border-color .45s,color .45s}
+.btn:hover{background:rgba(198,161,91,.14);border-color:var(--gold-l)}
+
 /* viewer */
 .viewer-tag{display:inline-flex;align-items:center;gap:10px;font-size:9px;letter-spacing:.3em;text-transform:uppercase;
   color:rgba(242,236,225,.55);margin-top:26px}
@@ -129,6 +163,10 @@ footer .note{grid-column:1/-1;margin-top:18px;font-size:11px;line-height:1.7;col
 
 @media (max-width:760px){
   .act{padding:96px 22px}
+  .grid{grid-template-columns:repeat(2,1fr);gap:9px}
+  .lineup{grid-template-columns:1fr;gap:8px}
+  .card .thumb{height:52px}
+  .card h3{font-size:13px}
   .act .inner{max-width:100%}
   #chrome .meta{display:none}
   form{grid-template-columns:1fr}
@@ -140,6 +178,9 @@ footer .note{grid-column:1/-1;margin-top:18px;font-size:11px;line-height:1.7;col
 @media (prefers-reduced-motion:reduce){
   #pre{display:none}
   .cue i{animation:none}
+  body{background:radial-gradient(120% 90% at 50% 10%,#151110 0%,#0B0908 55%,#080706 100%)}
+  p.lede{color:rgba(242,236,225,.80)}
+  .spec div{color:rgba(242,236,225,.58)}
 }
 </style>
 </head>
@@ -165,7 +206,7 @@ footer .note{grid-column:1/-1;margin-top:18px;font-size:11px;line-height:1.7;col
 </div>
 
 <div id="overlay">
-  <section class="act" id="hero" data-start="0" data-end="0.155">
+  <section class="act" id="hero" data-start="0" data-end="0.082">
     <div class="inner">
       <p class="eyebrow">Chapter I &mdash; The Light</p>
       <h1 id="heroH1"><span>Light,</span> <em><span>held</span> <span>still.</span></em></h1>
@@ -178,7 +219,7 @@ footer .note{grid-column:1/-1;margin-top:18px;font-size:11px;line-height:1.7;col
     <div class="cue"><i></i><span>Scroll</span></div>
   </section>
 
-  <section class="act" data-start="0.17" data-end="0.315">
+  <section class="act" data-start="0.092" data-end="0.148">
     <div class="inner">
       <p class="eyebrow">II &mdash; The House</p>
       <h2>We make few things.<br>We make them <em>slowly</em>.</h2>
@@ -186,21 +227,57 @@ footer .note{grid-column:1/-1;margin-top:18px;font-size:11px;line-height:1.7;col
     </div>
   </section>
 
-  <section class="act" id="viewerAct" data-start="0.33" data-end="0.485">
-    <div class="inner" style="max-width:min(88vw,420px)">
-      <p class="eyebrow">III &mdash; The Piece</p>
-      <h2>The Aureole Band</h2>
-      <p class="lede">A band cut in eighteen-karat gold, set with old-cut stones around the whole circumference. Turn it.</p>
-      <div class="metals" id="metalRow"><b class="act">Yellow</b><b>White</b><b>Rose</b></div>
-      <div class="viewer-tag"><i></i><span id="viewerState">Drag to turn the ring</span></div>
+  <section class="act bottom" id="collAct" data-start="0.158" data-end="0.252">
+    <div class="inner" style="max-width:min(92vw,900px);width:100%">
+      <p class="eyebrow">III &mdash; The Collection</p>
+      <h2>Three pieces.<br>One <em>bench</em>.</h2>
+      <div class="lineup" id="lineup">
+        <div class="piece on" data-piece="0"><i>01</i><h3>The Aureole Band</h3><p>Old-cut diamond, 18k gold, set by hand</p><b>From &#8377;4,80,000</b></div>
+        <div class="piece" data-piece="1"><i>02</i><h3>Nocturne Pendant</h3><p>Pear old-cut on an 18k chain</p><b>From &#8377;6,20,000</b></div>
+        <div class="piece" data-piece="2"><i>03</i><h3>Ashira Hoop</h3><p>Pav&eacute; hoop, 18k gold, sold singly</p><b>From &#8377;2,40,000</b></div>
+      </div>
     </div>
   </section>
 
-  <section class="act" data-start="0.50" data-end="0.625">
+  <section class="act" id="viewerAct" data-start="0.262" data-end="0.352">
+    <div class="inner" style="max-width:min(88vw,420px)">
+      <p class="eyebrow">IV &mdash; The Piece</p>
+      <h2 id="pieceName">The Aureole Band</h2>
+      <p class="lede" id="pieceDesc">A band cut in eighteen-karat gold, set with old-cut stones around the whole circumference. Turn it.</p>
+      <div class="pieces" id="pieceRow"><b class="act">Aureole</b><b>Nocturne</b><b>Ashira</b></div>
+      <div class="metals" id="metalRow"><b class="act">Yellow</b><b>White</b><b>Rose</b></div>
+      <div class="viewer-tag"><i></i><span id="viewerState">Drag to turn</span></div>
+    </div>
+  </section>
+
+  <section class="act" id="gridAct" data-start="0.362" data-end="0.432">
+    <div class="inner" style="max-width:min(88vw,600px)">
+      <p class="eyebrow">V &mdash; The Catalogue</p>
+      <div class="filters" id="filters"><b class="act" data-cat="all">All</b><b data-cat="rings">Rings</b><b data-cat="necklaces">Necklaces</b><b data-cat="earrings">Earrings</b></div>
+      <div class="grid" id="grid">
+        <button class="card" data-piece="0" data-metal="0" data-cat="rings"><span class="thumb"><svg viewBox="0 0 40 40"><circle cx="20" cy="24" r="9" fill="none" stroke="#c9a259" stroke-width="1.6"/><path d="M20 8 l4.4 5.6 h-8.8 z" fill="#e7dfd2"/></svg></span><i>01</i><h3>The Aureole Band</h3><p>Rings &middot; 18k gold</p><b>&#8377;4,80,000</b></button>
+        <button class="card" data-piece="0" data-metal="1" data-cat="rings"><span class="thumb"><svg viewBox="0 0 40 40"><circle cx="20" cy="24" r="9" fill="none" stroke="#d8d8d2" stroke-width="1.6"/><path d="M20 9 l5 6 h-10 z" fill="#eef2f8"/></svg></span><i>02</i><h3>Meridian Solitaire</h3><p>Rings &middot; white gold</p><b>&#8377;3,60,000</b></button>
+        <button class="card" data-piece="1" data-metal="0" data-cat="necklaces"><span class="thumb"><svg viewBox="0 0 40 40"><path d="M7 7 Q20 25 33 7" fill="none" stroke="#c9a259" stroke-width="1.2"/><path d="M20 17 l3.4 5.4 -3.4 8 -3.4 -8 z" fill="#e7edf6"/></svg></span><i>03</i><h3>Nocturne Pendant</h3><p>Necklaces &middot; 18k chain</p><b>&#8377;6,20,000</b></button>
+        <button class="card" data-piece="1" data-metal="2" data-cat="necklaces"><span class="thumb"><svg viewBox="0 0 40 40"><path d="M9 8 Q20 22 31 8" fill="none" stroke="#c98d76" stroke-width="1.2"/><circle cx="20" cy="27" r="4.2" fill="none" stroke="#c98d76" stroke-width="1.3"/></svg></span><i>04</i><h3>Nocturne Rose Drop</h3><p>Necklaces &middot; rose gold</p><b>&#8377;5,40,000</b></button>
+        <button class="card" data-piece="2" data-metal="0" data-cat="earrings"><span class="thumb"><svg viewBox="0 0 40 40"><ellipse cx="20" cy="20" rx="6.4" ry="10.6" fill="none" stroke="#c9a259" stroke-width="1.9"/></svg></span><i>05</i><h3>Ashira Hoop</h3><p>Earrings &middot; 18k gold</p><b>&#8377;2,40,000</b></button>
+        <button class="card" data-piece="2" data-metal="2" data-cat="earrings"><span class="thumb"><svg viewBox="0 0 40 40"><ellipse cx="20" cy="20" rx="5.4" ry="11.4" fill="none" stroke="#c98d76" stroke-width="1.6"/><circle cx="20" cy="33" r="2.6" fill="#f0dfe4"/></svg></span><i>06</i><h3>Ashira Drop</h3><p>Earrings &middot; rose gold</p><b>&#8377;3,10,000</b></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="act" id="asmAct" data-start="0.442" data-end="0.522">
+    <div class="inner" style="max-width:min(88vw,520px)">
+      <p class="eyebrow">VI &mdash; The Bench</p>
+      <h2>Twelve parts.<br><em>One</em> bench.</h2>
+      <p class="lede">The band is drawn, the setting is raised, the stone is cut to fit it. Then it closes, and nothing on it moves again.</p>
+    </div>
+  </section>
+
+  <section class="act" data-start="0.532" data-end="0.582">
     <div class="inner">
-      <p class="eyebrow">IV &mdash; The Chapters</p>
+      <p class="eyebrow">VII &mdash; The Chapters</p>
       <div class="chapters" id="chapters">
-        <div><i>01</i>Meridian</div>
+        <div><i>01</i>Aureole</div>
         <div><i>02</i>Nocturne</div>
         <div><i>03</i>Ashira</div>
         <div><i>04</i>The Vault</div>
@@ -208,16 +285,16 @@ footer .note{grid-column:1/-1;margin-top:18px;font-size:11px;line-height:1.7;col
     </div>
   </section>
 
-  <section class="act" id="liquidAct" data-start="0.64" data-end="0.795">
+  <section class="act" id="liquidAct" data-start="0.592" data-end="0.652">
     <div class="inner">
-      <p class="eyebrow">V &mdash; Gold, in motion</p>
+      <p class="eyebrow">VIII &mdash; Gold, in motion</p>
       <h2>A stone outlives<br>the hands that cut it.<br><em>We work as if it will.</em></h2>
     </div>
   </section>
 
-  <section class="act" id="close" data-start="0.81" data-end="1.01">
+  <section class="act" id="close" data-start="0.662" data-end="0.775">
     <div class="inner">
-      <p class="eyebrow">VI &mdash; Enquiries</p>
+      <p class="eyebrow">IX &mdash; Enquiries</p>
       <h2>Private viewings,<br>by appointment.</h2>
       <p class="lede">Jaipur, Monday to Saturday. Delhi and Mumbai, four times a year.</p>
       <form id="appt" novalidate>
@@ -239,7 +316,13 @@ footer .note{grid-column:1/-1;margin-top:18px;font-size:11px;line-height:1.7;col
       </footer>
     </div>
   </section>
-</div>
+
+  <section class="act" id="endAct" data-start="0.785" data-end="1.01">
+    <div class="inner">
+      <p class="eyebrow">Suvarnelle &middot; Jaipur &middot; est. 1974</p>
+      <a class="btn" href="#appt" id="ctaBtn">Request a private viewing</a>
+    </div>
+  </section>
 
 <script>/**
  * @license
@@ -474,7 +557,7 @@ footer .note{grid-column:1/-1;margin-top:18px;font-size:11px;line-height:1.7;col
   var doc = document, body = doc.body, root = doc.documentElement;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var small = window.innerWidth < 760;
-  var DPR = Math.min(window.devicePixelRatio || 1, small ? 1.5 : 1.75);
+  var DPR = Math.min(window.devicePixelRatio || 1, small ? 1.25 : 1.5);
 
   var pre = doc.getElementById('pre'), preBar = doc.getElementById('preBar');
   var opened = false;
@@ -494,7 +577,7 @@ footer .note{grid-column:1/-1;margin-top:18px;font-size:11px;line-height:1.7;col
   var canvas = doc.getElementById('stage');
   var renderer;
   try {
-    renderer = new T.WebGLRenderer({ canvas: canvas, antialias: !small, alpha: false, powerPreference: 'high-performance' });
+    renderer = new T.WebGLRenderer({ canvas: canvas, antialias: false, alpha: false, powerPreference: 'high-performance' });
   } catch (e) { root.classList.add('nogl'); openPre(); return; }
   if (!renderer.getContext()) { root.classList.add('nogl'); openPre(); return; }
   renderer.setPixelRatio(DPR);
@@ -528,15 +611,16 @@ footer .note{grid-column:1/-1;margin-top:18px;font-size:11px;line-height:1.7;col
 
   /* ---------------- the ring ---------------- */
   var R = 1.0, tube = 0.085;
-  var ring = new T.Group();
-  scene.add(ring);
+  var ringWrap = new T.Group(), ring = new T.Group();
+  ringWrap.add(ring); scene.add(ringWrap);
 
   var goldMat = new T.MeshPhysicalMaterial({ color: 0xc9a259, metalness: 1, roughness: 0.2, envMapIntensity: 0.95, clearcoat: 0.6, clearcoatRoughness: 0.22 });
-  ring.add(new T.Mesh(new T.TorusGeometry(R, tube, 40, 240), goldMat));
+  var bandGrp = new T.Group(); ring.add(bandGrp);
+  bandGrp.add(new T.Mesh(new T.TorusGeometry(R, tube, 20, 132), goldMat));
 
   var paveGeo = new T.IcosahedronGeometry(0.026, 0);
   var paveMat = new T.MeshPhysicalMaterial({ color: 0xffffff, metalness: 0.1, roughness: 0.08, envMapIntensity: 1.35, clearcoat: 1 });
-  var rows = [0.42, -0.42], perRow = small ? 44 : 74;
+  var rows = [0.42, -0.42], perRow = small ? 26 : 42;
   var inst = new T.InstancedMesh(paveGeo, paveMat, rows.length * perRow);
   var dummy = new T.Object3D(), n = 0;
   for (var r = 0; r < rows.length; r++) {
@@ -550,10 +634,10 @@ footer .note{grid-column:1/-1;margin-top:18px;font-size:11px;line-height:1.7;col
       inst.setMatrixAt(n++, dummy.matrix);
     }
   }
-  ring.add(inst);
+  bandGrp.add(inst);
 
   var seatMat = new T.MeshPhysicalMaterial({ color: 0xc9a259, metalness: 1, roughness: 0.12, envMapIntensity: 1.6 });
-  var seat = new T.Mesh(new T.TorusGeometry(0.21, 0.05, 18, 54), seatMat);
+  var seat = new T.Mesh(new T.TorusGeometry(0.21, 0.05, 12, 36), seatMat);
   seat.position.set(0, R + 0.06, 0); seat.rotation.x = Math.PI / 2;
   ring.add(seat);
   var stoneMat = new T.MeshPhysicalMaterial({ color: 0xffffff, metalness: 0, roughness: 0.015, transmission: 1, thickness: 0.85,
@@ -578,32 +662,185 @@ footer .note{grid-column:1/-1;margin-top:18px;font-size:11px;line-height:1.7;col
     g.computeVertexNormals();
     return g;
   }
-  var stoneMat2 = new T.MeshPhysicalMaterial({ color: 0xffffff, metalness: 0, roughness: 0.02, transmission: 1, thickness: 0.9,
-    ior: 2.42, envMapIntensity: 0.85, clearcoat: 0.7, clearcoatRoughness: 0.04, flatShading: true, transparent: true, side: T.DoubleSide });
+  var stoneMat2 = new T.MeshPhysicalMaterial({ color: 0xe6eefa, metalness: 0.0, roughness: 0.03,
+    ior: 2.42, envMapIntensity: 1.7, clearcoat: 1, clearcoatRoughness: 0.02, flatShading: true,
+    transparent: true, opacity: 0.46, depthWrite: false, side: T.FrontSide });
   var stone = new T.Mesh(brilliantGeo(0.27, 0.148, 0.078, 0.205), stoneMat2);
   stone.position.set(0, R + 0.19, 0);
   ring.add(stone);
   ring.rotation.set(1.16, 0, 0.18);
-  ring.position.set(1.15, -0.1, 0);
+  var SEAT0 = new T.Vector3(0, R + 0.06, 0), STONE0 = new T.Vector3(0, R + 0.19, 0);
+
+  /* ---------------- the other two pieces ---------------- */
+  var pendantWrap = new T.Group(), pendant = new T.Group();
+  pendantWrap.add(pendant); scene.add(pendantWrap);
+  (function () {
+    var chain = new T.Mesh(new T.TorusGeometry(1.02, 0.014, 6, 64, Math.PI), goldMat);
+    chain.rotation.z = Math.PI;
+    pendant.add(chain);
+    var bail = new T.Mesh(new T.TorusGeometry(0.072, 0.021, 8, 20), goldMat);
+    bail.position.set(0, -1.02, 0);
+    pendant.add(bail);
+    var prof = [[0, -0.34], [0.07, -0.24], [0.135, -0.10], [0.165, 0.02], [0.155, 0.12], [0.115, 0.20], [0.055, 0.26], [0, 0.30]];
+    var pts = [];
+    for (var i = 0; i < prof.length; i++) pts.push(new T.Vector2(prof[i][0], prof[i][1]));
+    var drop = new T.Mesh(new T.LatheGeometry(pts, 10), stoneMat2);
+    drop.position.set(0, -1.44, 0);
+    pendant.add(drop);
+    pendant.position.y = 0.46;
+  })();
+
+  var hoopWrap = new T.Group(), hoop = new T.Group();
+  hoopWrap.add(hoop); scene.add(hoopWrap);
+  (function () {
+    var tor = new T.Mesh(new T.TorusGeometry(0.62, 0.05, 16, 84), goldMat);
+    tor.scale.set(1, 1.16, 1);
+    hoop.add(tor);
+    var pi = new T.InstancedMesh(new T.IcosahedronGeometry(0.024, 0), paveMat, 30);
+    var d2 = new T.Object3D(), m2 = 0;
+    for (var i = 0; i < 30; i++) {
+      var a = (i / 30) * Math.PI * 2;
+      d2.position.set(Math.cos(a) * 0.63, Math.sin(a) * 0.63 * 1.16, 0.042);
+      d2.lookAt(d2.position.clone().multiplyScalar(2).setZ(0.7));
+      d2.updateMatrix(); pi.setMatrixAt(m2++, d2.matrix);
+    }
+    hoop.add(pi);
+    var hinge = new T.Mesh(new T.CylinderGeometry(0.022, 0.022, 0.14, 8), goldMat);
+    hinge.position.set(0.6, 0.74, 0);
+    hoop.add(hinge);
+  })();
+
+  var pieces = [
+    { wrap: ringWrap, lineup: new T.Vector3(-3.5, -0.05, 0), f: 0 },
+    { wrap: pendantWrap, lineup: new T.Vector3(0, 0.15, 0), f: 0 },
+    { wrap: hoopWrap, lineup: new T.Vector3(3.5, 0, 0), f: 0 }
+  ];
+  var sel = 0, asmA = 0, shake = 0;
+
+  var flashMat = new T.MeshBasicMaterial({ map: glowTex, transparent: true, opacity: 0, blending: T.AdditiveBlending, depthWrite: false, depthTest: false });
+  var flash = new T.Mesh(new T.PlaneGeometry(2.2, 2.2), flashMat);
+  flash.position.copy(STONE0); flash.renderOrder = 6;
+  ring.add(flash);
+
+  var ptrLight = new T.PointLight(0xfff2da, 1.9, 6.0);
+  scene.add(ptrLight);
+  var ptr = { x: 0.62, y: 0.40, last: 0 }, pv3 = new T.Vector3();
+  window.addEventListener('pointermove', function (e) {
+    ptr.x = e.clientX / window.innerWidth; ptr.y = e.clientY / window.innerHeight; ptr.last = performance.now();
+  }, { passive: true });
+  window.addEventListener('touchmove', function (e) {
+    var tp = e.touches && e.touches[0]; if (!tp) return;
+    ptr.x = tp.clientX / window.innerWidth; ptr.y = tp.clientY / window.innerHeight; ptr.last = performance.now();
+  }, { passive: true });
+
+  function layoutPieces(pp, dtMs) {
+    var hb = Math.max(0, Math.min(1, (0.095 - pp) / 0.03));
+    var fb = Math.max(0, Math.min(1, (pp - 0.250) / 0.032));
+    var show = pp > 0.145;
+    var k = 1 - Math.exp(-dtMs / 150);
+    for (var i = 0; i < pieces.length; i++) {
+      var P = pieces[i];
+      var want = (pp > 0.250 && i === sel) ? 1 : 0;
+      P.f += (want - P.f) * k;
+      var f = P.f, w = P.wrap;
+      var g = fb * f;
+      var px = P.lineup.x * (1 - g), py = P.lineup.y * (1 - g);
+      if (i === 0) { px = lerp(2.05, px, 1 - hb); py = lerp(-0.42, py, 1 - hb); }
+      w.position.set(px, py, 0);
+      var sc = (1 - fb) + fb * ((i === sel) ? Math.max(0.001, f) : 0);
+      if (i === 0) sc = Math.max(sc, hb);
+      w.scale.setScalar(Math.max(0.0001, sc));
+      w.visible = (i === 0) ? true : (show && sc > 0.03);
+    }
+  }
+
+  function assembly(pp, t) {
+    var s0 = 0.442, e0 = 0.522, a = 0, fl = 0;
+    if (pp > s0) {
+      var q = Math.max(0, Math.min(1.0001, (pp - s0) / (e0 - s0)));
+      if (q < 0.40) a = 1 - Math.pow(1 - q / 0.40, 3);
+      else if (q < 0.64) a = 1;
+      else if (q < 0.90) a = 1 - Math.pow((q - 0.64) / 0.26, 0.62);
+      else a = 0;
+      if (q >= 0.90) fl = Math.max(0, 1 - (q - 0.90) / 0.10);
+    }
+    asmA = a;
+    bandGrp.position.set(-0.95 * a, -0.30 * a, 0.28 * a);
+    bandGrp.rotation.z = 0.34 * a;
+    seat.position.set(0, SEAT0.y + 0.62 * a, 0.30 * a);
+    seat.rotation.x = Math.PI / 2 + a * 1.05;
+    stone.position.set(0, STONE0.y + 1.22 * a, 0.06 * a);
+    stone.rotation.y = t * 0.35 + a * 2.2;
+    flash.position.set(0, stone.position.y, stone.position.z + 0.18);
+    flashMat.opacity = fl * 0.85;
+    if (fl > 0.02) shake = Math.max(shake, fl * 0.06);
+  }
+
+  function pointer() {
+    pv3.set(ptr.x * 2 - 1, -(ptr.y * 2 - 1), 0.5).unproject(cam);
+    pv3.sub(cam.position).normalize().multiplyScalar(3.4).add(cam.position);
+    ptrLight.position.copy(pv3);
+    var hot = Math.max(0, 1 - (performance.now() - ptr.last) / 1100);
+    ptrLight.intensity = 1.9 + hot * 2.4;
+  }
 
   /* ---------------- extruded wordmark ---------------- */
-  var word = null;
+  var WORD = 'SUVARNELLE', wordHero = null, wordClose = null;
   try {
     if (window.__FONT && T.Font && T.TextGeometry) {
       var font = new T.Font(window.__FONT);
-      var geo = new T.TextGeometry('SUVARNELLE', { font: font, size: 0.52, height: 0.05, curveSegments: 6,
-        bevelEnabled: false });
-      geo.computeBoundingBox();
-      var bb = geo.boundingBox, w = bb.max.x - bb.min.x, hh = bb.max.y - bb.min.y;
-      geo.translate(-(bb.max.x + bb.min.x) / 2, -(bb.max.y + bb.min.y) / 2, 0);
-      var s = 4.7 / w;
-      geo.scale(s, s, s);
-      var wordMat = new T.MeshPhysicalMaterial({ color: 0xa78a4a, metalness: 1, roughness: 0.22, envMapIntensity: 0.85 });
-      word = new T.Mesh(geo, wordMat);
-      word.position.set(1.15, 1.32, -7.6);
-      scene.add(word);
+      var makeWord = function (targetW, color, envI) {
+        var grp = new T.Group(), letters = [], x = 0, track = 0.06;
+        var mat = new T.MeshPhysicalMaterial({ color: color, metalness: 1, roughness: 0.12, envMapIntensity: envI });
+        for (var i = 0; i < WORD.length; i++) {
+          var g = new T.TextGeometry(WORD.charAt(i), { font: font, size: 0.52, height: 0.05, curveSegments: 5, bevelEnabled: false });
+          g.computeBoundingBox();
+          var bb = g.boundingBox, wdt = bb.max.x - bb.min.x;
+          g.translate(-bb.min.x, -bb.min.y, 0);
+          var m = new T.Mesh(g, mat);
+          m.position.set(x, 0, 0);
+          x += wdt + track;
+          letters.push({ m: m, bx: 0, sx: (Math.random() - 0.5) * 9, sy: (Math.random() - 0.5) * 6,
+            sz: (Math.random() - 0.5) * 10, rx: (Math.random() - 0.5) * 6, ry: (Math.random() - 0.5) * 6, rz: (Math.random() - 0.5) * 4 });
+          grp.add(m);
+        }
+        var total = x - track, s2 = targetW / total;
+        for (var j = 0; j < letters.length; j++) { letters[j].m.position.x -= total / 2; letters[j].bx = letters[j].m.position.x; }
+        grp.scale.set(s2, s2, s2);
+        return { grp: grp, letters: letters, mat: mat };
+      };
+      wordHero = makeWord(4.7, 0x7c6330, 0.40);
+      wordHero.grp.position.set(1.75, 2.12, -7.6);
+      scene.add(wordHero.grp);
+      wordClose = makeWord(6.2, 0xc9a259, 0.55);
+      wordClose.grp.position.set(0, 0.50, -36);
+      wordClose.grp.visible = false;
+      scene.add(wordClose.grp);
     }
-  } catch (e) { word = null; }
+  } catch (e) { wordHero = null; wordClose = null; }
+
+  function wordmark(pp, t) {
+    if (wordHero) {
+      wordHero.grp.visible = pp < 0.10;
+      wordHero.grp.position.y = 2.12 + Math.sin(t * 0.4) * 0.035;
+    }
+    if (wordClose) {
+      var on = pp > 0.775;
+      wordClose.grp.visible = on;
+      if (on) {
+        var k = Math.max(0, Math.min(1, (pp - 0.800) / 0.090));
+        var e2 = 1 - Math.pow(1 - k, 3), r = 1 - e2;
+        for (var i = 0; i < wordClose.letters.length; i++) {
+          var L = wordClose.letters[i], m = L.m;
+          m.position.x = L.bx + L.sx * r;
+          m.position.y = L.sy * r;
+          m.position.z = L.sz * r;
+          m.rotation.set(L.rx * r, L.ry * r, L.rz * r);
+        }
+        wordClose.mat.envMapIntensity = 0.55 + 0.95 * Math.max(0, Math.min(1, (k - 0.84) / 0.16));
+      }
+    }
+  }
 
   /* ---------------- glow card behind the ring ---------------- */
   var gc = doc.createElement('canvas'); gc.width = gc.height = 256;
@@ -618,7 +855,7 @@ footer .note{grid-column:1/-1;margin-top:18px;font-size:11px;line-height:1.7;col
   scene.add(glow);
 
   /* ---------------- stone field ---------------- */
-  var fieldN = small ? 12 : 34;
+  var fieldN = small ? 9 : 22;
   var stoneField = new T.InstancedMesh(new T.OctahedronGeometry(0.3, 0), new T.MeshPhysicalMaterial({
     color: 0xa88a4e, metalness: 1, roughness: 0.26, envMapIntensity: 0.95 }), fieldN);
   var fd = new T.Object3D();
@@ -634,7 +871,7 @@ footer .note{grid-column:1/-1;margin-top:18px;font-size:11px;line-height:1.7;col
   scene.add(stoneField);
 
   /* ---------------- gold dust ---------------- */
-  var COUNT = small ? 320 : 1100;
+  var COUNT = small ? 200 : 520;
   var pos = new Float32Array(COUNT * 3), seed = new Float32Array(COUNT), siz = new Float32Array(COUNT);
   for (var p = 0; p < COUNT; p++) {
     pos[p * 3] = (Math.random() - 0.5) * 18;
@@ -682,6 +919,10 @@ footer .note{grid-column:1/-1;margin-top:18px;font-size:11px;line-height:1.7;col
       ' col+=spec*vec3(1.0,0.97,0.90)*0.75;',
       ' float sweep=pow(max(0.0,1.0-abs(fract(vUv.y*0.42+t*0.5)-0.5)*4.2),6.0);',
       ' col+=sweep*vec3(1.0,0.95,0.84)*0.22;',
+      ' float vein=pow(max(0.0,1.0-abs(f-0.615)*16.0),3.0);',
+      ' col+=vein*vec3(1.0,0.965,0.88)*2.1;',
+      ' float vein2=pow(max(0.0,1.0-abs(f-0.52)*30.0),4.0);',
+      ' col+=vein2*vec3(1.0,0.98,0.92)*0.9;',
       ' col*=vec3(1.14,0.99,0.78);',
       ' col*=0.75+0.15*uv.y;',
       ' gl_FragColor=vec4(col,1.0);}'
@@ -703,7 +944,7 @@ footer .note{grid-column:1/-1;margin-top:18px;font-size:11px;line-height:1.7;col
   var rtOpts = { type: half, minFilter: T.LinearFilter, magFilter: T.LinearFilter, encoding: T.LinearEncoding };
   var W0 = window.innerWidth, H0 = window.innerHeight;
   var rtScene = new T.WebGLRenderTarget(W0, H0, rtOpts);
-  var bw = Math.max(1, Math.floor(W0 / 2)), bh = Math.max(1, Math.floor(H0 / 2));
+  var bw = Math.max(1, Math.floor(W0 / 4)), bh = Math.max(1, Math.floor(H0 / 4));
   var rtA = new T.WebGLRenderTarget(bw, bh, rtOpts);
   var rtB = new T.WebGLRenderTarget(bw, bh, rtOpts);
   var quadCam = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1);
@@ -712,11 +953,13 @@ footer .note{grid-column:1/-1;margin-top:18px;font-size:11px;line-height:1.7;col
   quadScene.add(quadMesh);
   var VS = 'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.0,1.0);}';
 
-  var brightMat = new T.ShaderMaterial({ uniforms: { tDiffuse: { value: rtScene.texture }, uThreshold: { value: 1.05 }, uKnee: { value: 0.35 } },
+  var brightMat = new T.ShaderMaterial({ uniforms: { tDiffuse: { value: rtScene.texture }, uThreshold: { value: 1.36 }, uKnee: { value: 0.34 }, uTexel: { value: new T.Vector2(1 / bw, 1 / bh) } },
     vertexShader: VS, depthTest: false, depthWrite: false,
-    fragmentShader: 'varying vec2 vUv;uniform sampler2D tDiffuse;uniform float uThreshold;uniform float uKnee;' +
-      'void main(){vec3 c=texture2D(tDiffuse,vUv).rgb;float l=max(c.r,max(c.g,c.b));' +
-      'float s=smoothstep(uThreshold,uThreshold+uKnee,l);gl_FragColor=vec4(c*s,1.0);}' });
+    fragmentShader: 'varying vec2 vUv;uniform sampler2D tDiffuse;uniform float uThreshold;uniform float uKnee;uniform vec2 uTexel;' +
+      'void main(){vec2 o=vec2(uTexel.x*1.7,0.0);' +
+      'vec3 c=texture2D(tDiffuse,vUv-o*2.0).rgb*0.12+texture2D(tDiffuse,vUv-o).rgb*0.22' +
+      '+texture2D(tDiffuse,vUv).rgb*0.32+texture2D(tDiffuse,vUv+o).rgb*0.22+texture2D(tDiffuse,vUv+o*2.0).rgb*0.12;' +
+      'float l=max(c.r,max(c.g,c.b));float s=smoothstep(uThreshold,uThreshold+uKnee,l);gl_FragColor=vec4(c*s,1.0);}' });
 
   var blurMat = new T.ShaderMaterial({ uniforms: { tDiffuse: { value: null }, uDir: { value: new T.Vector2(1, 0) }, uTexel: { value: new T.Vector2(1 / bw, 1 / bh) } },
     vertexShader: VS, depthTest: false, depthWrite: false,
@@ -727,7 +970,7 @@ footer .note{grid-column:1/-1;margin-top:18px;font-size:11px;line-height:1.7;col
       'gl_FragColor=vec4(c,1.0);}' });
 
   var finalMat = new T.ShaderMaterial({
-    uniforms: { tScene: { value: rtScene.texture }, tBloom: { value: rtA.texture }, uBloom: { value: small ? 0.22 : 0.3 },
+    uniforms: { tScene: { value: rtScene.texture }, tBloom: { value: rtB.texture }, uBloom: { value: small ? 0.24 : 0.30 },
       uTime: { value: 0 }, uCA: { value: 0.0013 }, uRes: { value: new T.Vector2(W0, H0) }, uVig: { value: 0.8 }, uGrain: { value: 0.05 } },
     vertexShader: VS, depthTest: false, depthWrite: false,
     fragmentShader: 'varying vec2 vUv;uniform sampler2D tScene;uniform sampler2D tBloom;uniform float uBloom;uniform float uTime;' +
@@ -745,14 +988,24 @@ footer .note{grid-column:1/-1;margin-top:18px;font-size:11px;line-height:1.7;col
 
   /* ---------------- camera path ---------------- */
   var PATH = [
-    { p: 0.00, pos: [0, 0.28, 6.6], look: [0.5, 0.18, 0], fov: 34 },
-    { p: 0.16, pos: [0.9, 0.85, 5.0], look: [0.45, 0.3, 0], fov: 35 },
-    { p: 0.31, pos: [1.95, 0.78, 3.95], look: [0.60, -0.04, 0], fov: 40 },
-    { p: 0.46, pos: [0.60, 0.60, 4.35], look: [0.60, -0.04, 0], fov: 40 },
-    { p: 0.52, pos: [0.6, 1.85, 0.15], look: [0.2, 0.6, -7], fov: 44 },
-    { p: 0.63, pos: [0, 0.75, -7.5], look: [0, 0.1, -17], fov: 46 },
-    { p: 0.80, pos: [0, 0.25, -21], look: [0, 0, -36], fov: 42 },
-    { p: 1.00, pos: [0, 0.10, -30], look: [0, 0.1, -42], fov: 38 }
+    { p: 0.00, pos: [0, 0.28, 6.6], look: [0.55, 0.15, 0], fov: 34 },
+    { p: 0.09, pos: [0.9, 0.85, 5.0], look: [0.45, 0.30, 0], fov: 35 },
+    { p: 0.150, pos: [0.2, 0.95, 10.6], look: [0, 0.35, -1.2], fov: 40 },
+    { p: 0.178, pos: [-2.2, 0.62, 7.4], look: [-4.9, 0.02, 0], fov: 38 },
+    { p: 0.215, pos: [0.0, 0.62, 7.4], look: [-1.6, 0.02, 0], fov: 38 },
+    { p: 0.248, pos: [2.0, 0.62, 7.4], look: [1.9, 0.02, 0], fov: 38 },
+    { p: 0.262, pos: [0, 0.85, 9.6], look: [0, 0.10, -0.6], fov: 40 },
+    { p: 0.288, pos: [0, 0.50, 4.4], look: [0, 0.02, 0], fov: 40 },
+    { p: 0.345, pos: [1.4, 0.60, 4.2], look: [0, 0.02, 0], fov: 40 },
+    { p: 0.375, pos: [0, 0.80, 11.0], look: [1.9, 0.10, -1.0], fov: 40 },
+    { p: 0.432, pos: [0.2, 0.70, 9.2], look: [1.4, 0.10, -1.0], fov: 40 },
+    { p: 0.458, pos: [0, 0.45, 6.2], look: [0, 0.45, 0], fov: 42 },
+    { p: 0.522, pos: [0.2, 0.55, 5.8], look: [0, 0.42, 0], fov: 42 },
+    { p: 0.560, pos: [0.6, 1.85, 0.15], look: [0.2, 0.6, -7], fov: 44 },
+    { p: 0.610, pos: [0, 0.75, -7.5], look: [0, 0.1, -17], fov: 46 },
+    { p: 0.680, pos: [0, 0.40, -20], look: [0, 0.3, -34], fov: 44 },
+    { p: 0.780, pos: [0, 0.45, -27], look: [0, 0.50, -36], fov: 42 },
+    { p: 1.000, pos: [0, 0.45, -27.5], look: [0, 0.50, -36], fov: 40 }
   ];
   function smooth(t) { return t * t * (3 - 2 * t); }
   function lerp(a, b, t) { return a + (b - a) * t; }
@@ -776,7 +1029,7 @@ footer .note{grid-column:1/-1;margin-top:18px;font-size:11px;line-height:1.7;col
   }
 
   /* ---------------- scroll state ---------------- */
-  var acts = [].slice.call(doc.querySelectorAll('.act'));
+  var acts = [].slice.call(doc.querySelectorAll('#overlay > section.act'));
   var pnum = doc.getElementById('pnum');
   var chapters = [].slice.call(doc.querySelectorAll('#chapters div'));
   var progress = 0, targetProgress = 0;
@@ -785,6 +1038,7 @@ footer .note{grid-column:1/-1;margin-top:18px;font-size:11px;line-height:1.7;col
     maxScroll = Math.max(1, doc.documentElement.scrollHeight - window.innerHeight);
   }
   function readScroll() {
+    dirty = true;
     if (maxScroll < 20) measure();
     targetProgress = Math.max(0, Math.min(1, (window.pageYOffset || doc.documentElement.scrollTop) / maxScroll));
   }
@@ -805,11 +1059,12 @@ footer .note{grid-column:1/-1;margin-top:18px;font-size:11px;line-height:1.7;col
       a.style.transform = 'translate3d(0,' + shift.toFixed(1) + 'px,0)';
       if (o > 0.55) a.classList.add('on'); else a.classList.remove('on');
     }
-    var idx = Math.min(6, Math.floor(pp * 6) + 1);
-    if (pnum) pnum.textContent = '0' + idx + ' / 06';
+    var n = acts.length;
+    var idx = Math.min(n, Math.floor(pp * n) + 1);
+    if (pnum) pnum.textContent = (idx < 10 ? '0' : '') + idx + ' / ' + (n < 10 ? '0' : '') + n;
     for (var c = 0; c < chapters.length; c++) {
-      var cs = 0.50 + c * 0.032;
-      if (pp > cs && pp < cs + 0.034) chapters[c].classList.add('act'); else chapters[c].classList.remove('act');
+      var cs = 0.532 + c * 0.012;
+      if (pp > cs && pp < cs + 0.0135) chapters[c].classList.add('act'); else chapters[c].classList.remove('act');
     }
   }
 
@@ -877,7 +1132,28 @@ footer .note{grid-column:1/-1;margin-top:18px;font-size:11px;line-height:1.7;col
       o.connect(g2); g2.connect(ctx.destination); o.start(); o.stop(ctx.currentTime + 1.2);
     } catch (e) {}
   }
-  var heroActive = function (pp) { return pp > 0.30 && pp < 0.52; };
+  var heroActive = function (pp) { return pp > 0.26 && pp < 0.44; };
+  var pieceMeta = [
+    { name: 'The Aureole Band', desc: 'A band cut in eighteen-karat gold, set with old-cut stones around the whole circumference. Turn it.' },
+    { name: 'Nocturne Pendant', desc: 'A pear old-cut on a fine chain, the setting raised so the stone sits just clear of the collarbone. Turn it.' },
+    { name: 'Ashira Hoop', desc: 'A single pave hoop, set on the outer face so the stones catch light as the head turns. Turn it.' }
+  ];
+  var pieceRow = doc.getElementById('pieceRow');
+  function selectPiece(i) {
+    sel = Math.max(0, Math.min(pieces.length - 1, i));
+    var m = pieceMeta[sel];
+    var n1 = doc.getElementById('pieceName'), d1 = doc.getElementById('pieceDesc');
+    if (n1) n1.textContent = m.name;
+    if (d1) d1.textContent = m.desc;
+    if (pieceRow) [].slice.call(pieceRow.children).forEach(function (b, j) { b.className = j === sel ? 'act' : ''; });
+    var lineup = doc.getElementById('lineup');
+    if (lineup) [].slice.call(lineup.children).forEach(function (b, j) { b.classList.toggle('on', j === sel); });
+    if (viewerState) viewerState.textContent = metals[metalIdx].name + ' gold - drag to turn';
+  }
+  function goTo(p) {
+    window.scrollTo({ top: Math.round(maxScroll * p), behavior: reduce ? 'auto' : 'smooth' });
+  }
+
   function bindDrag() {
     canvas.style.pointerEvents = 'auto';
     canvas.addEventListener('pointerdown', function (e) {
@@ -906,6 +1182,31 @@ footer .note{grid-column:1/-1;margin-top:18px;font-size:11px;line-height:1.7;col
       b.style.pointerEvents = 'auto'; b.style.cursor = 'pointer';
       b.addEventListener('click', function () { setMetal(j); });
     });
+    if (pieceRow) [].slice.call(pieceRow.children).forEach(function (b, j) {
+      b.style.pointerEvents = 'auto'; b.style.cursor = 'pointer';
+      b.addEventListener('click', function () { selectPiece(j); });
+    });
+    var filtersEl = doc.getElementById('filters'), gridEl = doc.getElementById('grid');
+    if (filtersEl) [].slice.call(filtersEl.children).forEach(function (b) {
+      b.style.cursor = 'pointer';
+      b.addEventListener('click', function () {
+        [].slice.call(filtersEl.children).forEach(function (x) { x.className = ''; });
+        b.className = 'act';
+        var cat = b.dataset.cat;
+        [].slice.call(gridEl.children).forEach(function (c) {
+          c.classList.toggle('hide', cat !== 'all' && c.dataset.cat !== cat);
+        });
+      });
+    });
+    if (gridEl) [].slice.call(gridEl.children).forEach(function (c) {
+      c.addEventListener('click', function () {
+        selectPiece(parseInt(c.dataset.piece, 10));
+        setMetal(parseInt(c.dataset.metal || '0', 10));
+        goTo(0.300);
+      });
+    });
+    var cta = doc.getElementById('ctaBtn');
+    if (cta) cta.addEventListener('click', function (e) { e.preventDefault(); goTo(0.700); });
   }
 
   /* ---------------- sound ---------------- */
@@ -966,56 +1267,64 @@ footer .note{grid-column:1/-1;margin-top:18px;font-size:11px;line-height:1.7;col
   function resize() {
     var w = window.innerWidth, h = window.innerHeight;
     small = w < 760;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, small ? 1.5 : 1.75));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, small ? 1.25 : 1.5));
     renderer.setSize(w, h, false);
     cam.aspect = w / h; cam.updateProjectionMatrix();
     rtScene.setSize(w, h);
-    bw = Math.max(1, Math.floor(w / 2)); bh = Math.max(1, Math.floor(h / 2));
+    bw = Math.max(1, Math.floor(w / 4)); bh = Math.max(1, Math.floor(h / 4));
     rtA.setSize(bw, bh); rtB.setSize(bw, bh);
     blurMat.uniforms.uTexel.value.set(1 / bw, 1 / bh);
+    brightMat.uniforms.uTexel.value.set(1 / bw, 1 / bh);
     finalMat.uniforms.uRes.value.set(w, h);
     measure(); readScroll();
   }
   window.addEventListener('resize', resize, function () {});
 
   /* ---------------- loop ---------------- */
-  var clock0 = performance.now(), frames = 0, lastScroll = -1, lastFrame = performance.now();
+  var clock0 = performance.now(), frames = 0, lastScroll = -1, lastFrame = performance.now(), dirty = true;
   function loop() {
+    if (reduce && !dirty) { requestAnimationFrame(loop); return; }
+    dirty = false;
     var now = performance.now(), t = (now - clock0) / 1000;
     var dtMs = Math.max(1, Math.min(250, now - lastFrame)); lastFrame = now;
     progress += (targetProgress - progress) * (1 - Math.exp(-dtMs / 95));
     if (Math.abs(targetProgress - progress) < 0.0006) progress = targetProgress;
 
-    applyCam(reduce ? 0 : progress);
+    var pp = reduce ? 0 : progress;
+    applyCam(pp);
 
     if (!reduce) {
-      ring.rotation.z = 0.18 + Math.sin(t * 0.24) * 0.05 + drag.target;
-      ring.rotation.x = 1.16 + Math.sin(t * 0.19) * 0.045 + drag.targetTilt;
+      ring.rotation.z = 0.18 + Math.sin(t * 0.24) * 0.05 + drag.target - asmA * 0.18;
+      ring.rotation.x = 1.16 + Math.sin(t * 0.19) * 0.045 + drag.targetTilt - asmA * 0.95;
       drag.target *= 0.94; drag.targetTilt *= 0.94;
-      stone.rotation.y = t * 0.35;
       stoneField.rotation.y = t * 0.02;
       pmat.uniforms.uTime.value = t;
       liquidMat.uniforms.uTime.value = t;
-      liquid.visible = progress > 0.60 && progress < 0.835;
+      liquid.visible = pp > 0.58 && pp < 0.655;
       finalMat.uniforms.uTime.value = t;
       dust.position.x = Math.sin(t * 0.06) * 0.4;
-      if (word) { word.position.y = 2.12 + Math.sin(t * 0.4) * 0.035; word.visible = progress < 0.30; }
-      if (glow) glow.material.opacity = 0.19 + Math.sin(t * 0.5) * 0.03;
+      if (glow) glow.material.opacity = 0.15 + Math.sin(t * 0.5) * 0.03;
     } else {
       ring.rotation.set(1.16, 0, 0.18);
       liquidMat.uniforms.uTime.value = 3.0;
-      liquid.visible = true;
+      liquid.visible = false;
+      if (glow) glow.material.opacity = 0.16;
     }
 
-    syncActs(reduce ? 0 : progress);
-    if (!reduce) shatter(progress);
+    layoutPieces(pp, dtMs);
+    assembly(pp, t);
+    wordmark(pp, t);
+    pointer();
+    if (shake > 0.0006) { cam.position.x += (Math.random() - 0.5) * shake; cam.position.y += (Math.random() - 0.5) * shake; shake *= 0.84; }
+
+    syncActs(pp);
+    if (!reduce) shatter(pp);
 
     renderer.setRenderTarget(rtScene);
     renderer.render(scene, cam);
     brightMat.uniforms.tDiffuse.value = rtScene.texture;
     blit(brightMat, rtA);
-    blurMat.uniforms.tDiffuse.value = rtA.texture; blurMat.uniforms.uDir.value.set(1, 0); blit(blurMat, rtB);
-    blurMat.uniforms.tDiffuse.value = rtB.texture; blurMat.uniforms.uDir.value.set(0, 1); blit(blurMat, rtA);
+    blurMat.uniforms.tDiffuse.value = rtA.texture; blurMat.uniforms.uDir.value.set(0, 1); blit(blurMat, rtB);
     blit(finalMat, null);
 
     frames++;
@@ -1026,10 +1335,25 @@ footer .note{grid-column:1/-1;margin-top:18px;font-size:11px;line-height:1.7;col
   measure(); readScroll(); progress = targetProgress;
   setTimeout(function(){ measure(); readScroll(); }, 60);
   setMetal(0);
+  selectPiece(0);
   bindDrag();
   resize();
   requestAnimationFrame(loop);
-  window.__v3 = { ok: true, dpr: DPR, small: small, reduce: reduce, hasWord: !!word };
+  window.__v3 = { ok: true, dpr: DPR, small: small, reduce: reduce, hasWord: !!wordHero, pieces: pieces.length };
+  window.__perf = function (n) {
+    n = n || 90;
+    return new Promise(function (res) {
+      var i = 0, last = performance.now(), acc = 0, worst = 0;
+      function f() {
+        var now = performance.now(), d = now - last; last = now;
+        if (i > 0) { acc += d; if (d > worst) worst = d; }
+        i++;
+        if (i <= n) requestAnimationFrame(f);
+        else res({ frames: n, avgMs: +(acc / n).toFixed(2), fps: +(1000 / (acc / n)).toFixed(1), worstMs: +worst.toFixed(1) });
+      }
+      requestAnimationFrame(f);
+    });
+  };
   setTimeout(function(){ body.classList.add('ready'); }, 120);
   window.addEventListener('error', function(e){ window.__err = String(e.message); });
 })();
