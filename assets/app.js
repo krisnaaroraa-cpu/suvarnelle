@@ -277,10 +277,9 @@ renderer.setPixelRatio(DPR);
   })();
 
   var LX = small ? 1.75 : 3.2;
+  pendantWrap.visible = false; hoopWrap.visible = false;
   var pieces = [
-    { wrap: ringWrap, lineup: new T.Vector3(-LX, -0.05, 0), f: 0 },
-    { wrap: pendantWrap, lineup: new T.Vector3(0, 0.15, 0), f: 0 },
-    { wrap: hoopWrap, lineup: new T.Vector3(LX, 0, 0), f: 0 }
+    { wrap: ringWrap, lineup: new T.Vector3(-LX, -0.05, 0), f: 0 }
   ];
   var sel = 0, asmA = 0, shake = 0;
 
@@ -783,9 +782,7 @@ renderer.setPixelRatio(DPR);
   }
   var heroActive = function (pp) { return pp > 0.26 && pp < 0.44; };
   var pieceMeta = [
-    { name: 'The Aureole Band', desc: 'A band cut in eighteen-karat gold, set with old-cut stones around the whole circumference. Turn it.' },
-    { name: 'Nocturne Pendant', desc: 'A pear old-cut on a fine chain, the setting raised so the stone sits just clear of the collarbone. Turn it.' },
-    { name: 'Ashira Hoop', desc: 'A single pave hoop, set on the outer face so the stones catch light as the head turns. Turn it.' }
+    { name: 'The Emerald Cabochon', desc: 'One emerald, cut en cabochon and set in a plain band of eighteen-karat gold. Turn it.' }
   ];
   var pieceRow = doc.getElementById('pieceRow');
   function selectPiece(i) {
@@ -840,7 +837,7 @@ renderer.setPixelRatio(DPR);
       b.style.cursor = 'pointer';
       b.addEventListener('click', function () {
         [].slice.call(filtersEl.children).forEach(function (x) { x.className = ''; });
-        b.className = 'act';
+        b.className = 'on';
         var cat = b.dataset.cat;
         [].slice.call(gridEl.children).forEach(function (c) {
           c.classList.toggle('hide', cat !== 'all' && c.dataset.cat !== cat);
@@ -995,7 +992,10 @@ renderer.setPixelRatio(DPR);
       if (wordClose) wordClose.grp.visible = false;
     }
     layoutPieces(pp, dtMs);
-    pendantWrap.visible = hoopWrap.visible = pp > 0.03;
+    var inColl = (pp >= 0.150 && pp <= 0.262);
+    pendantWrap.visible = hoopWrap.visible = false;
+    ringWrap.visible = !inColl && !(small && pp > 0.345 && pp < 0.448);
+    haze.visible = !(pp > 0.345 && pp < 0.448);
     assembly(pp, t);
     wordmark(pp, t);
     if (!reduce && !cfg.on && performance.now() - ptr.last > 1800) {
@@ -1125,15 +1125,14 @@ renderer.setPixelRatio(DPR);
 
   /* ---------- content ---------- */
   var IMG = window.__IMG || {};
-  var CARDIMG = ['card1','card2','card3','card4','card5','card6'];
+  var CARDIMG = ['th-emerald','th-pave','th-ruby','th-signet','th-pendant'];
   $$('#grid .card').forEach(function (c, i) { var t = c.querySelector('.thumb'), k = CARDIMG[i]; if (t && IMG[k]) { t.innerHTML = '<img src="' + IMG[k] + '" alt="" width="480" height="208" loading="lazy" decoding="async">'; } });
   var LOOK = [
-    { k: 'aureole1', t: 'Aureole, front', s: 'The Aureole Band, 18k yellow gold' },
-    { k: 'aureole2', t: 'Aureole, the setting', s: 'The old-cut stone, seat by seat' },
-    { k: 'nocturne1', t: 'Nocturne, on the bench', s: 'Pear old-cut, raised setting' },
-    { k: 'nocturne2', t: 'Nocturne, the stone', s: 'The pear old-cut, close' },
-    { k: 'ashira1', t: 'Ashira, single', s: 'Pave hoop, worn alone' },
-    { k: 'ashira2', t: 'Ashira, the pave', s: 'Stones set one seat at a time' }
+    { k: 'emerald1', t: 'The emerald', s: 'Cabochon emerald, 18k gold' },
+    { k: 'pave1', t: 'The eternity band', s: 'Old-cut stones, set the whole way round' },
+    { k: 'ruby1', t: 'The ruby', s: 'One ruby, four claws' },
+    { k: 'signet1', t: 'The signet', s: 'Flat oval face, unengraved' },
+    { k: 'pendant1', t: 'The pendant', s: 'Sapphire in a low bezel' }
   ];
   var JOURNAL = [
     {
@@ -1453,7 +1452,7 @@ renderer.setPixelRatio(DPR);
     var so = $('#cfgSizeOut'); if (so) so.textContent = cfg.size;
     var sr = $('#cfgSize'); if (sr) sr.value = cfg.size;
   }
-  var CARDPRICE = [{ b: 480000, m: 0 }, { b: 480000, m: 1 }, { b: 620000, m: 0 }, { b: 620000, m: 2 }, { b: 240000, m: 0 }, { b: 240000, m: 2 }];
+  var CARDPRICE = [{ b: 840000, m: 0 }, { b: 480000, m: 0 }, { b: 540000, m: 0 }, { b: 360000, m: 0 }, { b: 620000, m: 0 }];
   $$('#grid .card').forEach(function (c, i) { var d = CARDPRICE[i], b = c.querySelector('b'); if (d && b) b.textContent = inr(d.b + METALD[d.m]); });
   function openCfg() {
     cfg.on = true;
@@ -1589,9 +1588,11 @@ renderer.setPixelRatio(DPR);
      STAGE TWO : search
      ============================================================ */
   var INDEX = [
-    { t: 'The Aureole Band', k: 'Rings \u00B7 18k gold \u00B7 from \u20B94,80,000', s: 'Piece', go: 0.30, keys: 'aureole band ring solitaire diamond old cut gold' },
-    { t: 'Nocturne Pendant', k: 'Necklaces \u00B7 pear old-cut', s: 'Piece', go: 0.30, keys: 'nocturne pendant necklace chain pear stone' },
-    { t: 'Ashira Hoop', k: 'Earrings \u00B7 pave, sold singly', s: 'Piece', go: 0.30, keys: 'ashira hoop earring earrings pave single' },
+    { t: 'The Emerald Cabochon', k: 'Rings \u00B7 18k gold \u00B7 \u20B98,40,000', s: 'Piece', go: 0.30, keys: 'emerald cabochon ring green stone gold' },
+    { t: 'The Eternity Band', k: 'Rings \u00B7 pave \u00B7 \u20B94,80,000', s: 'Piece', go: 0.30, keys: 'eternity band pave ring old cut full circle' },
+    { t: 'The Ruby Solitaire', k: 'Rings \u00B7 18k gold \u00B7 \u20B95,40,000', s: 'Piece', go: 0.30, keys: 'ruby solitaire ring red stone claws' },
+    { t: 'The Jaipur Signet', k: 'Rings \u00B7 18k gold \u00B7 \u20B93,60,000', s: 'Piece', go: 0.30, keys: 'signet ring oval face unengraved gold' },
+    { t: 'The Sapphire Pendant', k: 'Necklaces \u00B7 18k gold \u00B7 \u20B96,20,000', s: 'Piece', go: 0.30, keys: 'sapphire pendant necklace bezel blue stone' },
     { t: 'Configure a piece', k: 'Metal, stone, setting, size, engraving', s: 'The bench', open: 'cfg', keys: 'configure configurator customise build your own price' },
     { t: 'The Atelier', k: 'Four goldsmiths, one bench, since 1974', s: 'House', view: 'atelier', keys: 'atelier workshop bench jaipur haveli maker craft' },
     { t: 'Lookbook', k: 'Eleven pieces in the north light', s: 'House', view: 'lookbook', keys: 'lookbook photographs pieces collection images' },
@@ -1815,18 +1816,16 @@ renderer.setPixelRatio(DPR);
     var imgs = $$('.coll-img', box), rail = $$('#collRail button'), prev = $('#collPrev'), next = $('#collNext');
     var name = $('#collName'), meta = $('#collMeta'), price = $('#collPrice'), desc = $('#collDesc'), idx = $('#collIdx');
     var DATA = [
-      { n: 'The Aureole Band', m: 'Rings \u00b7 18k gold', p: '\u20b94,80,000',
-        d: 'Cut from one gold band and set the whole way round with old-cut stones, so the light never finds a blank side.' },
-      { n: 'Meridian Solitaire', m: 'Rings \u00b7 white gold', p: '\u20b93,60,000',
-        d: 'One stone, raised on four claws so the pavilion is open on every side. The band is kept plain and thin.' },
-      { n: 'Nocturne Pendant', m: 'Necklaces \u00b7 18k chain', p: '\u20b96,20,000',
-        d: 'A pear old-cut hung from a hand-drawn chain, set low in the bezel so it sits against the skin rather than away from it.' },
-      { n: 'Nocturne Rose Drop', m: 'Necklaces \u00b7 rose gold', p: '\u20b95,40,000',
-        d: 'The same drop in rose gold, with the stone turned to face out. Warmer metal, the same quiet setting.' },
-      { n: 'Ashira Hoop', m: 'Earrings \u00b7 18k gold', p: '\u20b92,40,000',
-        d: 'A pav\u00e9 hoop, sold singly. Sized to sit close to the lobe, with the stones set so the hoop reads as one line of light.' },
-      { n: 'Ashira Drop', m: 'Earrings \u00b7 rose gold', p: '\u20b93,10,000',
-        d: 'The hoop drawn out into a drop, with a single stone at the end to weigh it. Sold singly, like its pair.' }
+      { n: 'The Emerald Cabochon', m: 'Rings \u00b7 18k gold', p: '\u20b98,40,000',
+        d: 'A single emerald, cut en cabochon and set in a plain band, so the colour is the whole of the ornament.' },
+      { n: 'The Eternity Band', m: 'Rings \u00b7 18k gold, pav\u00e9', p: '\u20b94,80,000',
+        d: 'Old-cut stones set shoulder to shoulder the whole way round. There is no front to it, and no back.' },
+      { n: 'The Ruby Solitaire', m: 'Rings \u00b7 18k gold', p: '\u20b95,40,000',
+        d: 'One ruby, held high on four claws, with the band kept thin beneath it.' },
+      { n: 'The Jaipur Signet', m: 'Rings \u00b7 18k gold', p: '\u20b93,60,000',
+        d: 'A flat oval face on a plain shank, polished and left unengraved. It is meant to be cut, one day, by its owner.' },
+      { n: 'The Sapphire Pendant', m: 'Necklaces \u00b7 18k gold', p: '\u20b96,20,000',
+        d: 'A blue sapphire set low in a gold bezel, with the bail kept small so the stone sits against the skin.' }
     ];
     var i = 0;
     function show(k) {
@@ -1869,12 +1868,12 @@ renderer.setPixelRatio(DPR);
       e.preventDefault(); show(i + (e.deltaX > 0 ? 1 : -1));
     }, { passive: false });
     $('#collCta').addEventListener('click', function () {
-      var map = [0, 0, 1, 1, 2, 2], met = [0, 1, 0, 2, 0, 2];
+      var map = [0, 0, 0, 0, 0], met = [0, 0, 0, 0, 0];
       if (typeof selectPiece === 'function') selectPiece(map[i]);
       if (typeof setMetal === 'function') setMetal(met[i]);
       goTo(0.262);
     });
-    var key = ['card1', 'card2', 'card3', 'card4', 'card5', 'card6'];
+    var key = ['emerald1', 'pave1', 'ruby1', 'signet1', 'pendant1'];
     for (var q = 0; q < imgs.length; q++) {
       var src = IMG[key[q]];
       if (src) imgs[q].src = src; else imgs[q].remove();
@@ -1886,7 +1885,7 @@ renderer.setPixelRatio(DPR);
   window.__s2paused = function () {
     return stack.length > 0 && !(cfg.on);
   };
-  ['aureole1','aureole2','nocturne1','nocturne2','ashira1','ashira2'].forEach(function (k) { if (IMG[k]) { var pi2 = new Image(); pi2.decoding = 'async'; pi2.src = IMG[k]; } });
+  ['emerald1','pave1','ruby1','signet1','pendant1'].forEach(function (k) { if (IMG[k]) { var pi2 = new Image(); pi2.decoding = 'async'; pi2.src = IMG[k]; } });
   $$('.still[data-still]').forEach(function (el) {
     var k = el.getAttribute('data-still');
     if (IMG[k]) el.src = IMG[k]; else el.parentNode && el.parentNode.removeChild(el);
