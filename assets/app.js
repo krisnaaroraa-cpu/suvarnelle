@@ -37,7 +37,7 @@ renderer.setPixelRatio(DPR);
 
   var scene = new T.Scene();
   scene.background = new T.Color(0x0b0908);
-  scene.fog = new T.FogExp2(0x0b0908, 0.026);
+  scene.fog = new T.FogExp2(0x0b0908, 0.040);
   var cam = new T.PerspectiveCamera(34, window.innerWidth / window.innerHeight, 0.1, 160);
 
   /* ---------------- environment ---------------- */
@@ -87,7 +87,7 @@ renderer.setPixelRatio(DPR);
   var ringWrap = new T.Group(), ring = new T.Group();
   ringWrap.add(ring); scene.add(ringWrap);
 
-  var goldMat = new T.MeshPhysicalMaterial({ color: 0xd6ab63, metalness: 1, roughness: 0.12, envMapIntensity: 0.80, clearcoat: 0.0, clearcoatRoughness: 0.0 });
+  var goldMat = new T.MeshPhysicalMaterial({ color: 0xdfa85c, metalness: 1, roughness: 0.115, envMapIntensity: 0.98, clearcoat: 0.0, clearcoatRoughness: 0.0 });
   var bandGrp = new T.Group(); ring.add(bandGrp);
   bandGrp.add(new T.Mesh(new T.TorusGeometry(R, tube, 30, 176), goldMat));
 
@@ -113,8 +113,9 @@ renderer.setPixelRatio(DPR);
   var seat = new T.Mesh(new T.TorusGeometry(0.146, 0.037, 14, 40), seatMat);
   seat.position.set(0, R + 0.06, 0); seat.rotation.x = Math.PI / 2;
   ring.add(seat);
-  var stoneMat = new T.MeshPhysicalMaterial({ color: 0xffffff, metalness: 0, roughness: 0.015, transmission: 1, thickness: 0.85,
-    ior: 2.42, envMapIntensity: 2.0, clearcoat: 1, clearcoatRoughness: 0.02, flatShading: true, transparent: true });
+  var stoneMat = new T.MeshPhysicalMaterial({ color: 0xffffff, metalness: 0, roughness: 0.008, transmission: 1, thickness: 1.25,
+    ior: 2.42, envMapIntensity: 2.6, clearcoat: 1, clearcoatRoughness: 0.01, flatShading: true, transparent: true,
+    attenuationColor: new T.Color(0xfff0d6), attenuationDistance: 0.75, iridescence: 0.22, iridescenceIOR: 1.9 });
   function brilliantGeo(Rr, tableR, crownH, pavH) {
     var N = 8, v = [];
     function pt(r, y, i) { var a = i / N * Math.PI * 2; return [Math.cos(a) * r, y, Math.sin(a) * r]; }
@@ -140,8 +141,8 @@ renderer.setPixelRatio(DPR);
     return g;
   }
   var stoneMat2 = new T.MeshPhysicalMaterial({ color: 0xffffff, metalness: 1.0, roughness: 0.028, envMap: stoneEnv,
-    ior: 2.42, envMapIntensity: 1.75, emissive: 0x2a1608, emissiveIntensity: 0.30, clearcoat: 1, clearcoatRoughness: 0.0, flatShading: true,
-    transparent: false, side: T.DoubleSide, iridescence: 0.16, iridescenceIOR: 1.9, iridescenceThicknessRange: [120, 460] });
+    ior: 2.42, envMapIntensity: 2.3, emissive: 0x3a1e0c, emissiveIntensity: 0.40, clearcoat: 1, clearcoatRoughness: 0.0, flatShading: true,
+    transparent: false, side: T.DoubleSide, iridescence: 0.34, iridescenceIOR: 1.9, iridescenceThicknessRange: [140, 520] });
   function oeCut(Rr, tableR, crownH, pavH) {
     var N = 16, v = [];
     function pt(r, y, i, off) { var a = (i + (off || 0)) / N * Math.PI * 2; return [Math.cos(a) * r, y, Math.sin(a) * r]; }
@@ -262,10 +263,10 @@ renderer.setPixelRatio(DPR);
       var g = fb * f;
       var fx = (i === 0 && pp > 0.44) ? 1.7 : 0;
       var px = lerp(P.lineup.x, fx, g), py = P.lineup.y * (1 - g);
-      if (i === 0) { px = lerp(small ? 0.05 : 1.92, px, 1 - hb); py = lerp(small ? 0.55 : 0.02, py, 1 - hb); }
+      if (i === 0) { px = lerp(small ? 0.0 : 0.02, px, 1 - hb); py = lerp(small ? 0.45 : 0.46, py, 1 - hb); }
       w.position.set(px, py, 0);
       var sc = (1 - fb) + fb * ((i === sel) ? Math.max(0.001, f) : 0);
-      if (i === 0) sc = Math.max(sc, hb);
+      if (i === 0) sc = Math.max(sc, hb) * (1 + (small ? 0.32 : 0.22) * hb);
       w.scale.setScalar(Math.max(0.0001, sc));
       w.visible = (i === 0) ? (pp < 0.098 || show) : (show && sc > 0.03);
     }
@@ -462,8 +463,58 @@ renderer.setPixelRatio(DPR);
   var key = new T.PointLight(0xffe9c4, 8, 18); key.position.set(2.6, 3.0, 3.4); scene.add(key);
   var rim = new T.PointLight(0xffd08a, 6, 16); rim.position.set(-3.2, 1.0, -1.6); scene.add(rim);
   var back = new T.PointLight(0xfff2d8, 4.5, 12); back.position.set(0.2, 0.4, -1.4); scene.add(back);
+  var bounce = new T.PointLight(0xffa860, 3.0, 6); bounce.position.set(-0.5, -1.15, 2.0); scene.add(bounce);
   scene.add(new T.AmbientLight(0x2a1d12, 1.2));
   scene.traverse(function (o) { if (o.isLight) o.layers.enable(1); });
+
+  /* ---------------- the world behind the piece: a lit jaali screen, workshop air ---------------- */
+  var jaliMat = new T.ShaderMaterial({
+    uniforms: { uTime: { value: 0 }, uGold: { value: new T.Color(0xff9a3c) }, uDeep: { value: new T.Color(0x2a0f04) } },
+    depthWrite: false, depthTest: false, fog: false,
+    vertexShader: 'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
+    fragmentShader: [
+      'uniform float uTime;uniform vec3 uGold;uniform vec3 uDeep;varying vec2 vUv;',
+      'float arch(vec2 p){float w=0.30*(1.0-pow(clamp(p.y,0.0,1.0),1.9));return abs(p.x-0.5)-w;}',
+      'void main(){',
+      ' vec2 uv=vUv; uv.x+=uTime*0.010;',
+      ' vec2 g=uv*vec2(7.0,1.0); vec2 c=fract(g);',
+      ' float a=arch(c);',
+      ' float open=smoothstep(0.015,-0.075,a);',
+      ' float bar=smoothstep(0.030,0.0,abs(a));',
+      ' float frame=step(0.955,fract(g.y))*0.6;',
+      ' float glow=open*0.90+bar*0.30+frame*0.25;',
+      ' vec2 q=(vUv-vec2(0.5,0.52))*vec2(1.30,1.05);',
+      ' float halo=pow(smoothstep(1.05,0.0,length(q)),1.9);',
+      ' float flick=0.94+0.06*sin(uTime*1.7)+0.03*sin(uTime*4.3+1.7);',
+      ' float vig=smoothstep(1.25,0.15,length((vUv-vec2(0.5,0.52))*vec2(1.0,1.35)));'
+      +' vec3 col=uGold*(bar*0.26)*vig*flick + uGold*halo*0.09*smoothstep(0.06,0.0,abs(a));'
+      +' col*=vig;',
+      ' gl_FragColor=vec4(col,1.0);}'
+    ].join('\n')
+  });
+  var jali = new T.Mesh(new T.PlaneGeometry(64, 40), jaliMat);
+  jali.position.set(0, 1.6, -13);
+  jali.renderOrder = -10;
+  scene.add(jali);
+
+  var hazeMat = new T.ShaderMaterial({
+    uniforms: { uTime: { value: 0 }, uCol: { value: new T.Color(0xffb268) } },
+    transparent: true, depthWrite: false, depthTest: false, blending: T.AdditiveBlending, fog: false,
+    vertexShader: 'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
+    fragmentShader: 'uniform float uTime;uniform vec3 uCol;varying vec2 vUv;' +
+      'void main(){vec2 d=(vUv-0.5)*vec2(1.0,1.9);float r=length(d);' +
+      'float a=smoothstep(0.62,0.0,r);a*=0.30+0.10*sin(uTime*0.7+vUv.x*3.0);' +
+      'gl_FragColor=vec4(uCol,a*0.016);}'
+  });
+  var haze = new T.Mesh(new T.PlaneGeometry(30, 18), hazeMat);
+  haze.position.set(0.6, 0.9, -6.2);
+  haze.renderOrder = -9;
+  scene.add(haze);
+
+  var floorMat = new T.MeshStandardMaterial({ color: 0x1d130c, roughness: 0.52, metalness: 0.25, envMapIntensity: 0.35 });
+  var floor = new T.Mesh(new T.PlaneGeometry(420, 420), floorMat);
+  floor.rotation.x = -Math.PI / 2; floor.position.set(0, -2.35, -6); floor.visible = false; scene.add(floor);
+  window.__W = { jali: jali, haze: haze, floor: floor, ring: ringWrap, scene: scene };
 
   /* ---------------- post chain ---------------- */
   var half = renderer.capabilities.isWebGL2 ? T.HalfFloatType : T.UnsignedByteType;
@@ -514,8 +565,8 @@ renderer.setPixelRatio(DPR);
 
   /* ---------------- camera path ---------------- */
   var PATH = [
-    { p: 0.00, pos: [0.30, 0.34, 6.6], look: [0.42, 0.14, 0], fov: 33 },
-    { p: 0.09, pos: [1.10, 0.92, 5.8], look: [0.58, 0.28, 0], fov: 34 },
+    { p: 0.00, pos: [0.06, 0.26, 5.35], look: [0.03, 0.10, 0], fov: 34 },
+    { p: 0.09, pos: [0.95, 0.88, 5.2], look: [0.50, 0.26, 0], fov: 35 },
     { p: 0.150, pos: [0.2, 1.05, 11.4], look: [0, 0.30, -1.0], fov: 40 },
     { p: 0.172, pos: [0.0, 1.00, 10.6], look: [0.0, -2.45, 0], fov: 38 },
     { p: 0.240, pos: [0.4, 1.00, 10.2], look: [0.15, -2.45, 0], fov: 38 },
@@ -555,7 +606,7 @@ renderer.setPixelRatio(DPR);
       if (pp > 0.155 && pp < 0.268) fit = 2.05;
       else if (pp > 0.268) fit = 1.45;
       camPos.sub(camLook).multiplyScalar(fit).add(camLook);
-      if (pp < 0.16) { fit = 1.28; camLook.y += 0.24; }
+      if (pp < 0.16) { fit = 1.0; camLook.y += 0.24; }
       else if (pp > 0.75) camLook.y += 0.20;
       else camLook.y -= 2.10;
     }
@@ -853,7 +904,8 @@ renderer.setPixelRatio(DPR);
     if (!reduce && !window.__calm) {
       ring.rotation.z = 0.18 + Math.sin(t * 0.24) * 0.05 + drag.target - asmA * 0.18;
       ring.rotation.x = 1.16 + Math.sin(t * 0.19) * 0.045 + drag.targetTilt - asmA * 0.95;
-      ringWrap.rotation.y = Math.sin(t * 0.23) * 0.42 + Math.sin(t * 0.07) * 0.10;
+      var heroB = Math.max(0, Math.min(1, (0.098 - pp) / 0.03));
+      ringWrap.rotation.y = heroB * (small ? 0.80 : 1.05) + (1 - heroB) * (Math.sin(t * 0.23) * 0.42 + Math.sin(t * 0.07) * 0.10);
       drag.target *= 0.94; drag.targetTilt *= 0.94;
       stoneField.rotation.y = t * 0.02;
       pmat.uniforms.uTime.value = t;
@@ -861,6 +913,8 @@ renderer.setPixelRatio(DPR);
       liquid.visible = pp > 0.58 && pp < 0.655;
       finalMat.uniforms.uTime.value = t;
       dust.position.x = Math.sin(t * 0.06) * 0.4;
+      jaliMat.uniforms.uTime.value = t;
+      hazeMat.uniforms.uTime.value = t;
       if (glow) glow.material.opacity = 0;
     } else {
       ring.rotation.set(1.16, 0, 0.18);
