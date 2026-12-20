@@ -680,7 +680,7 @@ renderer.setPixelRatio(DPR);
   var acts = [].slice.call(doc.querySelectorAll('#overlay > section.panel'));
   var pnum = doc.getElementById('pnum');
   var chapters = [].slice.call(doc.querySelectorAll('#chapters div'));
-  var progress = 0, targetProgress = 0;
+  var progress = 0, targetProgress = 0, lastIdx = 1;
   var maxScroll = 1;
   function measure() {
     maxScroll = Math.max(1, doc.documentElement.scrollHeight - window.innerHeight);
@@ -696,10 +696,11 @@ renderer.setPixelRatio(DPR);
     for (var i = 0; i < acts.length; i++) {
       var a = acts[i];
       var s = parseFloat(a.dataset.start), e = parseFloat(a.dataset.end);
+      var ns = (i + 1 < acts.length) ? parseFloat(acts[i + 1].dataset.start) : e + 0.02;
       var o = 0;
-      if (pp >= s && pp < e) {
+      if (pp >= s && pp < ns + 0.006) {
         var fade = Math.max(0.012, (e - s) * 0.14);
-        var fadeOut = (e > 1.0) ? 1 : (e - pp) / fade;
+        var fadeOut = (e > 1.0) ? 1 : (ns + 0.006 - pp) / fade;
         o = Math.min(1, Math.min(s <= 0.0001 ? 1 : (pp - s) / fade, fadeOut));
         o = Math.max(0, o);
       }
@@ -708,11 +709,12 @@ renderer.setPixelRatio(DPR);
       a.style.transform = 'translate3d(0,' + shift.toFixed(1) + 'px,0)';
       if (o > 0.55) a.classList.add('on'); else a.classList.remove('on');
     }
-    var n = acts.length, idx = 1, bestO = -1;
+    var n = acts.length, idx = 0, bestO = 0.0001;
     for (var q = 0; q < n; q++) {
       var qo = parseFloat(acts[q].style.opacity || '0');
-      if (qo > bestO + 1e-6) { bestO = qo; idx = q + 1; }
+      if (qo > bestO) { bestO = qo; idx = q + 1; }
     }
+    if (idx) lastIdx = idx; else idx = lastIdx;
     if (pnum) pnum.textContent = (idx < 10 ? '0' : '') + idx + ' / ' + (n < 10 ? '0' : '') + n;
     for (var c = 0; c < chapters.length; c++) {
       var cs = 0.532 + c * 0.0095;
@@ -1929,80 +1931,6 @@ renderer.setPixelRatio(DPR);
   bindDrag();
   resize();
   requestAnimationFrame(loop);
-  window.__v3 = { ok: true, dpr: DPR, small: small, reduce: reduce, hasWord: !!wordHero, pieces: pieces.length };
-  window.__dbg = function () {
-    var v = new T.Vector3();
-    function pr(x, y, z) { v.set(x, y, z).project(cam); return [Math.round((v.x * 0.5 + 0.5) * window.innerWidth), Math.round((-v.y * 0.5 + 0.5) * window.innerHeight)]; }
-    function ext(obj) {
-      var b = new T.Box3().setFromObject(obj);
-      if (!isFinite(b.min.x)) return null;
-      var xs = [], ys = [], i, x, y, z;
-      for (i = 0; i < 8; i++) {
-        x = (i & 1) ? b.max.x : b.min.x; y = (i & 2) ? b.max.y : b.min.y; z = (i & 4) ? b.max.z : b.min.z;
-        v.set(x, y, z).project(cam);
-        xs.push((v.x * 0.5 + 0.5) * window.innerWidth); ys.push((-v.y * 0.5 + 0.5) * window.innerHeight);
-      }
-      return [Math.round(Math.min.apply(null, xs)), Math.round(Math.min.apply(null, ys)), Math.round(Math.max.apply(null, xs)), Math.round(Math.max.apply(null, ys))];
-    }
-    return { pos: [+cam.position.x.toFixed(3), +cam.position.y.toFixed(3), +cam.position.z.toFixed(3)], fov: cam.fov,
-      aspect: +cam.aspect.toFixed(3), w: window.innerWidth, h: window.innerHeight,
-      o: pr(0, 0, 0), x1: pr(1, 0, 0), y1: pr(0, 1, 0),
-      band: bandGrp ? ext(bandGrp) : null,
-      word: (wordClose && wordClose.grp.visible) ? ext(wordClose.grp) : null,
-      rp: [+ringWrap.position.x.toFixed(3), +ringWrap.position.y.toFixed(3), +ringWrap.scale.x.toFixed(3)] };
-  };
-  window.__boxes = function () {
-    var mn, mx, i, v = new T.Vector3(), out = [];
-    function rectOf(obj) {
-      var box = new T.Box3().setFromObject(obj);
-      if (!isFinite(box.min.x)) return null;
-      var sph = box.getBoundingSphere(new T.Sphere());
-      var d = cam.position.distanceTo(sph.center);
-      if (d < 0.05) return null;
-      v.copy(sph.center).project(cam);
-      var cx = (v.x * 0.5 + 0.5) * window.innerWidth, cy = (-v.y * 0.5 + 0.5) * window.innerHeight;
-      var pr = sph.radius / (d * Math.tan(cam.fov * Math.PI / 360)) * (window.innerHeight / 2);
-      return [Math.round(cx - pr), Math.round(cy - pr), Math.round(cx + pr), Math.round(cy + pr)];
-    }
-    for (var k = 0; k < pieces.length; k++) {
-      if (pieces[k].wrap.visible && pieces[k].wrap.scale.x > 0.05) out.push({ piece: k, box: rectOf(pieces[k].wrap) });
-    }
-    if (ringWrap && ringWrap.visible) out.push({ piece: 'ring', box: rectOf(ringWrap) });
-    if (wordClose && wordClose.grp.visible) out.push({ piece: 'wordClose', box: rectOf(wordClose.grp) });
-    if (wordHero && wordHero.grp.visible) out.push({ piece: 'wordHero', box: rectOf(wordHero.grp) });
-    var best = 0, act = null;
-    [].slice.call(doc.querySelectorAll('#overlay > section.panel')).forEach(function (a) {
-      var o = parseFloat(a.style.opacity || '0');
-      if (o > best) { best = o; act = a; }
-    });
-    var inner = act ? act.querySelector('.inner') : null;
-    var r = inner ? inner.getBoundingClientRect() : null;
-    return { act: act ? (act.id || act.dataset.start) : null, copy: r ? [Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom)] : null, objs: out };
-  };
-
-  window.__settle = function () { progress = targetProgress; dirty = true; };
-
-  window.__solo = function (on) {
-    dust.visible = !on;
-    stoneField.visible = false;
-    if (glow) glow.visible = !on;
-  };
-
-  window.__draws = function () { return renderer.info.render.frame; };
-  window.__perf = function (n) {
-    n = n || 90;
-    return new Promise(function (res) {
-      var i = 0, last = performance.now(), acc = 0, worst = 0;
-      function f() {
-        var now = performance.now(), d = now - last; last = now;
-        if (i > 0) { acc += d; if (d > worst) worst = d; }
-        i++;
-        if (i <= n) requestAnimationFrame(f);
-        else res({ frames: n, avgMs: +(acc / n).toFixed(2), fps: +(1000 / (acc / n)).toFixed(1), worstMs: +worst.toFixed(1) });
-      }
-      requestAnimationFrame(f);
-    });
-  };
   setTimeout(function(){ body.classList.add('ready'); }, 120);
   window.addEventListener('error', function(e){ window.__err = String(e.message); });
 })();
