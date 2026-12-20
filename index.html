@@ -55,6 +55,7 @@ body.lock{overflow:hidden;height:100vh}
 .act.on .inner{pointer-events:auto}
 .act.on .cue{pointer-events:none}
 .act .inner{max-width:min(90vw,640px)}
+#hero .inner{max-width:min(84vw,460px);width:460px}
 .act.right{justify-content:flex-end;text-align:right}
 .act.right .inner{margin-left:auto}
 .act.bottom{align-items:flex-end;padding-bottom:clamp(40px,8vh,90px)}
@@ -74,6 +75,7 @@ p.lede{font-family:var(--text);font-size:clamp(16px,1.5vw,21px);line-height:1.62
 #hero h1 span{display:inline-block;will-change:transform,opacity}
 
 /* collection + catalogue */
+#collAct h2{font-size:clamp(21px,2.5vw,34px)}
 .lineup{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2.4vw,30px);margin-top:clamp(14px,2.2vh,22px)}
 .lineup .piece{opacity:.34;transition:opacity .55s ease}
 .lineup .piece.on{opacity:1}
@@ -102,10 +104,13 @@ p.lede{font-family:var(--text);font-size:clamp(16px,1.5vw,21px);line-height:1.62
 .card.hide{display:none}
 #endAct{align-items:flex-end;justify-content:center;padding-bottom:clamp(56px,11vh,116px)}
 #endAct .inner{display:flex;flex-direction:column;align-items:center;max-width:100%}
-.btn{display:inline-block;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-l);
-  border:1px solid rgba(198,161,91,.55);padding:16px 32px;text-decoration:none;cursor:pointer;
-  background:rgba(11,9,8,.25);transition:background .45s,border-color .45s,color .45s}
-.btn:hover{background:rgba(198,161,91,.14);border-color:var(--gold-l)}
+.btn{display:inline-block;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:#16110c;font-weight:500;
+  padding:19px 40px;text-decoration:none;cursor:pointer;border:0;
+  background:linear-gradient(180deg,#EFD8AB 0%,#D9B471 45%,#B98F45 100%);
+  box-shadow:0 18px 44px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,246,226,.7);
+  transition:transform .35s ease,filter .35s ease}
+.btn:hover{filter:brightness(1.07);transform:translateY(-1px)}
+#endAct .eyebrow{color:var(--gold-l);opacity:.95;letter-spacing:.34em}
 
 /* viewer */
 .viewer-tag{display:inline-flex;align-items:center;gap:10px;font-size:9px;letter-spacing:.3em;text-transform:uppercase;
@@ -172,8 +177,11 @@ footer .note{grid-column:1/-1;margin-top:18px;font-size:11px;line-height:1.7;col
   form{grid-template-columns:1fr}
   footer{grid-template-columns:1fr 1fr}
   #close{padding-top:80px}
-  #hero{align-items:flex-start;padding-top:clamp(64px,9vh,104px)}
+  #hero{align-items:flex-end;padding-top:clamp(64px,9vh,104px);padding-bottom:clamp(24px,5vh,52px)}
   #hero .cue{display:none}
+  #hero .inner{width:auto;max-width:100%}
+  #viewerAct,#asmAct,#gridAct,#collAct{align-items:flex-end;padding-bottom:clamp(24px,5vh,56px)}
+  #collAct .inner{width:100%}
 }
 @media (prefers-reduced-motion:reduce){
   #pre{display:none}
@@ -250,7 +258,7 @@ footer .note{grid-column:1/-1;margin-top:18px;font-size:11px;line-height:1.7;col
     </div>
   </section>
 
-  <section class="act" id="gridAct" data-start="0.362" data-end="0.432">
+  <section class="act right" id="gridAct" data-start="0.362" data-end="0.432">
     <div class="inner" style="max-width:min(88vw,600px)">
       <p class="eyebrow">V &mdash; The Catalogue</p>
       <div class="filters" id="filters"><b class="act" data-cat="all">All</b><b data-cat="rings">Rings</b><b data-cat="necklaces">Necklaces</b><b data-cat="earrings">Earrings</b></div>
@@ -557,7 +565,7 @@ footer .note{grid-column:1/-1;margin-top:18px;font-size:11px;line-height:1.7;col
   var doc = document, body = doc.body, root = doc.documentElement;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var small = window.innerWidth < 760;
-  var DPR = Math.min(window.devicePixelRatio || 1, small ? 1.25 : 1.5);
+  var DPR = Math.min(window.devicePixelRatio || 1, small ? 1.2 : 1.25);
 
   var pre = doc.getElementById('pre'), preBar = doc.getElementById('preBar');
   var opened = false;
@@ -619,7 +627,7 @@ footer .note{grid-column:1/-1;margin-top:18px;font-size:11px;line-height:1.7;col
   bandGrp.add(new T.Mesh(new T.TorusGeometry(R, tube, 20, 132), goldMat));
 
   var paveGeo = new T.IcosahedronGeometry(0.026, 0);
-  var paveMat = new T.MeshPhysicalMaterial({ color: 0xffffff, metalness: 0.1, roughness: 0.08, envMapIntensity: 1.35, clearcoat: 1 });
+  var paveMat = new T.MeshPhysicalMaterial({ color: 0xd6d2c6, metalness: 0.2, roughness: 0.16, envMapIntensity: 0.72, clearcoat: 0.35 });
   var rows = [0.42, -0.42], perRow = small ? 26 : 42;
   var inst = new T.InstancedMesh(paveGeo, paveMat, rows.length * perRow);
   var dummy = new T.Object3D(), n = 0;
@@ -647,7 +655,11 @@ footer .note{grid-column:1/-1;margin-top:18px;font-size:11px;line-height:1.7;col
     function pt(r, y, i) { var a = i / N * Math.PI * 2; return [Math.cos(a) * r, y, Math.sin(a) * r]; }
     function tri(a, b, c) { v.push(a[0], a[1], a[2], b[0], b[1], b[2], c[0], c[1], c[2]); }
     var G = [], TB = [];
-    for (var i = 0; i < N; i++) { G.push(pt(Rr, 0, i)); TB.push(pt(tableR, crownH, i)); }
+    var jit = [1.0, 0.86, 1.12, 0.92, 1.06, 0.88, 1.14, 0.95];
+    for (var i = 0; i < N; i++) {
+      G.push(pt(Rr, 0, i));
+      TB.push(pt(tableR * jit[i % N], crownH * (0.80 + 0.42 * jit[i % N]), i));
+    }
     var C = [0, crownH, 0];
     for (var i = 0; i < N; i++) tri(C, TB[i], TB[(i + 1) % N]);
     for (var i = 0; i < N; i++) {
@@ -662,11 +674,12 @@ footer .note{grid-column:1/-1;margin-top:18px;font-size:11px;line-height:1.7;col
     g.computeVertexNormals();
     return g;
   }
-  var stoneMat2 = new T.MeshPhysicalMaterial({ color: 0xe6eefa, metalness: 0.0, roughness: 0.03,
-    ior: 2.42, envMapIntensity: 1.7, clearcoat: 1, clearcoatRoughness: 0.02, flatShading: true,
-    transparent: true, opacity: 0.46, depthWrite: false, side: T.FrontSide });
+  var stoneMat2 = new T.MeshPhysicalMaterial({ color: 0x3c4a5c, metalness: 0.55, roughness: 0.008,
+    ior: 2.42, envMapIntensity: 1.55, clearcoat: 1, clearcoatRoughness: 0.0, flatShading: true,
+    transparent: false, side: T.DoubleSide });
   var stone = new T.Mesh(brilliantGeo(0.27, 0.148, 0.078, 0.205), stoneMat2);
   stone.position.set(0, R + 0.19, 0);
+  stone.rotation.set(0.20, 0.4, 0.06);
   ring.add(stone);
   ring.rotation.set(1.16, 0, 0.18);
   var SEAT0 = new T.Vector3(0, R + 0.06, 0), STONE0 = new T.Vector3(0, R + 0.19, 0);
@@ -710,14 +723,15 @@ footer .note{grid-column:1/-1;margin-top:18px;font-size:11px;line-height:1.7;col
     hoop.add(hinge);
   })();
 
+  var LX = small ? 1.75 : 3.2;
   var pieces = [
-    { wrap: ringWrap, lineup: new T.Vector3(-3.5, -0.05, 0), f: 0 },
+    { wrap: ringWrap, lineup: new T.Vector3(-LX, -0.05, 0), f: 0 },
     { wrap: pendantWrap, lineup: new T.Vector3(0, 0.15, 0), f: 0 },
-    { wrap: hoopWrap, lineup: new T.Vector3(3.5, 0, 0), f: 0 }
+    { wrap: hoopWrap, lineup: new T.Vector3(LX, 0, 0), f: 0 }
   ];
   var sel = 0, asmA = 0, shake = 0;
 
-  var flashMat = new T.MeshBasicMaterial({ map: glowTex, transparent: true, opacity: 0, blending: T.AdditiveBlending, depthWrite: false, depthTest: false });
+  var flashMat = new T.MeshBasicMaterial({ transparent: true, opacity: 0, blending: T.AdditiveBlending, depthWrite: false, depthTest: false });
   var flash = new T.Mesh(new T.PlaneGeometry(2.2, 2.2), flashMat);
   flash.position.copy(STONE0); flash.renderOrder = 6;
   ring.add(flash);
@@ -736,7 +750,7 @@ footer .note{grid-column:1/-1;margin-top:18px;font-size:11px;line-height:1.7;col
   function layoutPieces(pp, dtMs) {
     var hb = Math.max(0, Math.min(1, (0.095 - pp) / 0.03));
     var fb = Math.max(0, Math.min(1, (pp - 0.250) / 0.032));
-    var show = pp > 0.145;
+    var show = pp > 0.152 && pp < 0.556 && !(pp > 0.354 && pp < 0.440);
     var k = 1 - Math.exp(-dtMs / 150);
     for (var i = 0; i < pieces.length; i++) {
       var P = pieces[i];
@@ -744,13 +758,14 @@ footer .note{grid-column:1/-1;margin-top:18px;font-size:11px;line-height:1.7;col
       P.f += (want - P.f) * k;
       var f = P.f, w = P.wrap;
       var g = fb * f;
-      var px = P.lineup.x * (1 - g), py = P.lineup.y * (1 - g);
-      if (i === 0) { px = lerp(2.05, px, 1 - hb); py = lerp(-0.42, py, 1 - hb); }
+      var fx = (i === 0 && pp > 0.44) ? 1.7 : 0;
+      var px = lerp(P.lineup.x, fx, g), py = P.lineup.y * (1 - g);
+      if (i === 0) { px = lerp(small ? 0.05 : 2.35, px, 1 - hb); py = lerp(small ? 0.55 : -0.42, py, 1 - hb); }
       w.position.set(px, py, 0);
       var sc = (1 - fb) + fb * ((i === sel) ? Math.max(0.001, f) : 0);
       if (i === 0) sc = Math.max(sc, hb);
       w.scale.setScalar(Math.max(0.0001, sc));
-      w.visible = (i === 0) ? true : (show && sc > 0.03);
+      w.visible = (i === 0) ? (pp < 0.098 || show) : (show && sc > 0.03);
     }
   }
 
@@ -773,6 +788,7 @@ footer .note{grid-column:1/-1;margin-top:18px;font-size:11px;line-height:1.7;col
     stone.rotation.y = t * 0.35 + a * 2.2;
     flash.position.set(0, stone.position.y, stone.position.z + 0.18);
     flashMat.opacity = fl * 0.85;
+    flash.visible = fl > 0.01;
     if (fl > 0.02) shake = Math.max(shake, fl * 0.06);
   }
 
@@ -791,7 +807,7 @@ footer .note{grid-column:1/-1;margin-top:18px;font-size:11px;line-height:1.7;col
       var font = new T.Font(window.__FONT);
       var makeWord = function (targetW, color, envI) {
         var grp = new T.Group(), letters = [], x = 0, track = 0.06;
-        var mat = new T.MeshPhysicalMaterial({ color: color, metalness: 1, roughness: 0.12, envMapIntensity: envI });
+        var mat = new T.MeshStandardMaterial({ color: color, metalness: 0.85, roughness: 0.38, envMapIntensity: envI * 1.6 });
         for (var i = 0; i < WORD.length; i++) {
           var g = new T.TextGeometry(WORD.charAt(i), { font: font, size: 0.52, height: 0.05, curveSegments: 5, bevelEnabled: false });
           g.computeBoundingBox();
@@ -809,10 +825,10 @@ footer .note{grid-column:1/-1;margin-top:18px;font-size:11px;line-height:1.7;col
         grp.scale.set(s2, s2, s2);
         return { grp: grp, letters: letters, mat: mat };
       };
-      wordHero = makeWord(4.7, 0x7c6330, 0.40);
-      wordHero.grp.position.set(1.75, 2.12, -7.6);
+      wordHero = makeWord(small ? 3.3 : 4.7, 0x584420, 0.13);
+      wordHero.grp.position.set(small ? 0.0 : 1.9, small ? 4.20 : 2.12, -7.6);
       scene.add(wordHero.grp);
-      wordClose = makeWord(6.2, 0xc9a259, 0.55);
+      wordClose = makeWord(6.2, 0x9c7c3c, 0.30);
       wordClose.grp.position.set(0, 0.50, -36);
       wordClose.grp.visible = false;
       scene.add(wordClose.grp);
@@ -850,6 +866,7 @@ footer .note{grid-column:1/-1;margin-top:18px;font-size:11px;line-height:1.7;col
   rg.addColorStop(0.6, 'rgba(198,161,91,.08)'); rg.addColorStop(1, 'rgba(198,161,91,0)');
   gg.fillStyle = rg; gg.fillRect(0, 0, 256, 256);
   var glowTex = new T.CanvasTexture(gc);
+  flashMat.map = glowTex; flashMat.needsUpdate = true;
   var glow = new T.Mesh(new T.PlaneGeometry(5.4, 5.4), new T.MeshBasicMaterial({ map: glowTex, transparent: true, opacity: 0.2, blending: T.AdditiveBlending, depthWrite: false }));
   glow.position.set(1.35, 0.2, -2.2);
   scene.add(glow);
@@ -953,7 +970,7 @@ footer .note{grid-column:1/-1;margin-top:18px;font-size:11px;line-height:1.7;col
   quadScene.add(quadMesh);
   var VS = 'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.0,1.0);}';
 
-  var brightMat = new T.ShaderMaterial({ uniforms: { tDiffuse: { value: rtScene.texture }, uThreshold: { value: 1.36 }, uKnee: { value: 0.34 }, uTexel: { value: new T.Vector2(1 / bw, 1 / bh) } },
+  var brightMat = new T.ShaderMaterial({ uniforms: { tDiffuse: { value: rtScene.texture }, uThreshold: { value: 1.46 }, uKnee: { value: 0.32 }, uTexel: { value: new T.Vector2(1 / bw, 1 / bh) } },
     vertexShader: VS, depthTest: false, depthWrite: false,
     fragmentShader: 'varying vec2 vUv;uniform sampler2D tDiffuse;uniform float uThreshold;uniform float uKnee;uniform vec2 uTexel;' +
       'void main(){vec2 o=vec2(uTexel.x*1.7,0.0);' +
@@ -988,19 +1005,19 @@ footer .note{grid-column:1/-1;margin-top:18px;font-size:11px;line-height:1.7;col
 
   /* ---------------- camera path ---------------- */
   var PATH = [
-    { p: 0.00, pos: [0, 0.28, 6.6], look: [0.55, 0.15, 0], fov: 34 },
-    { p: 0.09, pos: [0.9, 0.85, 5.0], look: [0.45, 0.30, 0], fov: 35 },
-    { p: 0.150, pos: [0.2, 0.95, 10.6], look: [0, 0.35, -1.2], fov: 40 },
-    { p: 0.178, pos: [-2.2, 0.62, 7.4], look: [-4.9, 0.02, 0], fov: 38 },
-    { p: 0.215, pos: [0.0, 0.62, 7.4], look: [-1.6, 0.02, 0], fov: 38 },
-    { p: 0.248, pos: [2.0, 0.62, 7.4], look: [1.9, 0.02, 0], fov: 38 },
+    { p: 0.00, pos: [0, 0.30, 8.6], look: [0.15, 0.15, 0], fov: 34 },
+    { p: 0.09, pos: [0.9, 0.90, 6.4], look: [0.45, 0.30, 0], fov: 35 },
+    { p: 0.150, pos: [0.2, 1.05, 11.4], look: [0, 0.30, -1.0], fov: 40 },
+    { p: 0.172, pos: [0.0, 1.00, 10.6], look: [0.0, -2.45, 0], fov: 38 },
+    { p: 0.240, pos: [0.4, 1.00, 10.2], look: [0.15, -2.45, 0], fov: 38 },
+    { p: 0.262, pos: [0.9, 1.00, 10.4], look: [0.2, 0.20, -0.6], fov: 40 },
     { p: 0.262, pos: [0, 0.85, 9.6], look: [0, 0.10, -0.6], fov: 40 },
-    { p: 0.288, pos: [0, 0.50, 4.4], look: [0, 0.02, 0], fov: 40 },
-    { p: 0.345, pos: [1.4, 0.60, 4.2], look: [0, 0.02, 0], fov: 40 },
-    { p: 0.375, pos: [0, 0.80, 11.0], look: [1.9, 0.10, -1.0], fov: 40 },
-    { p: 0.432, pos: [0.2, 0.70, 9.2], look: [1.4, 0.10, -1.0], fov: 40 },
-    { p: 0.458, pos: [0, 0.45, 6.2], look: [0, 0.45, 0], fov: 42 },
-    { p: 0.522, pos: [0.2, 0.55, 5.8], look: [0, 0.42, 0], fov: 42 },
+    { p: 0.288, pos: [0, 0.50, 7.6], look: [-1.35, 0.02, 0], fov: 40 },
+    { p: 0.345, pos: [0.9, 0.60, 7.4], look: [-1.30, 0.02, 0], fov: 40 },
+    { p: 0.375, pos: [0, 0.80, 10.4], look: [2.9, 0.05, -1.0], fov: 40 },
+    { p: 0.432, pos: [0.2, 0.70, 8.8], look: [2.5, 0.05, -1.0], fov: 40 },
+    { p: 0.458, pos: [0.1, 0.55, 9.4], look: [0.42, 0.62, 0], fov: 42 },
+    { p: 0.522, pos: [0.3, 0.60, 9.2], look: [0.42, 0.60, 0], fov: 42 },
     { p: 0.560, pos: [0.6, 1.85, 0.15], look: [0.2, 0.6, -7], fov: 44 },
     { p: 0.610, pos: [0, 0.75, -7.5], look: [0, 0.1, -17], fov: 46 },
     { p: 0.680, pos: [0, 0.40, -20], look: [0, 0.3, -34], fov: 44 },
@@ -1019,8 +1036,12 @@ footer .note{grid-column:1/-1;margin-top:18px;font-size:11px;line-height:1.7;col
     camLook.set(lerp(a.look[0], b.look[0], t), lerp(a.look[1], b.look[1], t), lerp(a.look[2], b.look[2], t));
     if (cam.aspect < 1.02) {
       var fit = Math.min(2.15, 0.92 / cam.aspect);
+      if (pp > 0.155 && pp < 0.268) fit = 2.05;
+      else if (pp > 0.268) fit = 1.45;
       camPos.sub(camLook).multiplyScalar(fit).add(camLook);
-      camLook.y += (pp < 0.17 ? 0.95 : 0.40);
+      if (pp < 0.16) { fit = 1.70; camLook.y += 0.30; }
+      else if (pp > 0.75) camLook.y += 0.20;
+      else camLook.y -= 2.10;
     }
     var fov = lerp(a.fov, b.fov, t);
     if (Math.abs(cam.fov - fov) > 0.01) { cam.fov = fov; cam.updateProjectionMatrix(); }
@@ -1267,7 +1288,7 @@ footer .note{grid-column:1/-1;margin-top:18px;font-size:11px;line-height:1.7;col
   function resize() {
     var w = window.innerWidth, h = window.innerHeight;
     small = w < 760;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, small ? 1.25 : 1.5));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, small ? 1.2 : 1.25));
     renderer.setSize(w, h, false);
     cam.aspect = w / h; cam.updateProjectionMatrix();
     rtScene.setSize(w, h);
@@ -1282,9 +1303,17 @@ footer .note{grid-column:1/-1;margin-top:18px;font-size:11px;line-height:1.7;col
 
   /* ---------------- loop ---------------- */
   var clock0 = performance.now(), frames = 0, lastScroll = -1, lastFrame = performance.now(), dirty = true;
+  var lastDrawn = 0, lastPtr = 0, settleAt = 0;
   function loop() {
     if (reduce && !dirty) { requestAnimationFrame(loop); return; }
+    var stillAct = (progress > 0.650) || (progress > 0.356 && progress < 0.440);
+    if (stillAct && !dirty && Math.abs(targetProgress - progress) < 0.0004 && !drag.on &&
+        (performance.now() - ptr.last) > 1200 && (performance.now() - lastDrawn) > 700) {
+      requestAnimationFrame(loop);
+      return;
+    }
     dirty = false;
+    lastDrawn = performance.now();
     var now = performance.now(), t = (now - clock0) / 1000;
     var dtMs = Math.max(1, Math.min(250, now - lastFrame)); lastFrame = now;
     progress += (targetProgress - progress) * (1 - Math.exp(-dtMs / 95));
@@ -1340,6 +1369,42 @@ footer .note{grid-column:1/-1;margin-top:18px;font-size:11px;line-height:1.7;col
   resize();
   requestAnimationFrame(loop);
   window.__v3 = { ok: true, dpr: DPR, small: small, reduce: reduce, hasWord: !!wordHero, pieces: pieces.length };
+  window.__boxes = function () {
+    var mn, mx, i, v = new T.Vector3(), out = [];
+    function rectOf(obj) {
+      var box = new T.Box3().setFromObject(obj);
+      if (!isFinite(box.min.x)) return null;
+      var sph = box.getBoundingSphere(new T.Sphere());
+      var d = cam.position.distanceTo(sph.center);
+      if (d < 0.05) return null;
+      v.copy(sph.center).project(cam);
+      var cx = (v.x * 0.5 + 0.5) * window.innerWidth, cy = (-v.y * 0.5 + 0.5) * window.innerHeight;
+      var pr = sph.radius / (d * Math.tan(cam.fov * Math.PI / 360)) * (window.innerHeight / 2);
+      return [Math.round(cx - pr), Math.round(cy - pr), Math.round(cx + pr), Math.round(cy + pr)];
+    }
+    for (var k = 0; k < pieces.length; k++) {
+      if (pieces[k].wrap.visible && pieces[k].wrap.scale.x > 0.05) out.push({ piece: k, box: rectOf(pieces[k].wrap) });
+    }
+    if (wordClose && wordClose.grp.visible) out.push({ piece: 'wordClose', box: rectOf(wordClose.grp) });
+    if (wordHero && wordHero.grp.visible) out.push({ piece: 'wordHero', box: rectOf(wordHero.grp) });
+    var best = 0, act = null;
+    [].slice.call(doc.querySelectorAll('#overlay > section.act')).forEach(function (a) {
+      var o = parseFloat(a.style.opacity || '0');
+      if (o > best) { best = o; act = a; }
+    });
+    var inner = act ? act.querySelector('.inner') : null;
+    var r = inner ? inner.getBoundingClientRect() : null;
+    return { act: act ? (act.id || act.dataset.start) : null, copy: r ? [Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom)] : null, objs: out };
+  };
+
+  window.__settle = function () { progress = targetProgress; dirty = true; };
+
+  window.__solo = function (on) {
+    dust.visible = !on;
+    stoneField.visible = !on;
+    if (glow) glow.visible = !on;
+  };
+
   window.__perf = function (n) {
     n = n || 90;
     return new Promise(function (res) {
